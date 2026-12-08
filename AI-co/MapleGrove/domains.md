@@ -1,3 +1,25 @@
+Goal: Create brand assets for a Publishing company that publishes non-fiction books, puzzle books, crafts, arts, coloring books, calendars etc in printable and digital formats for kids, teens, and adults to be sold on Etsy, KDP, ebay and Amazon.
+
+Act as a Logo Designer who is an expert in color schemes that are attractive and appealing and is very creative with the sense of what attracts people and how to design a logo with creative logo that is memorable.
+
+First give me some good ideas and proposals (in text) of what the logo might contain along with which text to include. I will then select 2-4 versions/ideas to generate as multiple "transparent" logos.
+
+## Company Profile
+
+**Company Name**: Evrin
+**Descriptive Name**: Evrin Publishing & Creative House
+
+Ideas that inspire
+Knowledge that grows
+
+### Publishing divisions
+
+- **Evrin Books**: Non-fiction and educational books
+- **Evrin Puzzles**: Puzzle and activity books
+- **Evrin Creative**: Art, crafts and colouring
+- **Evrin Living**: Calendars, journals and planners
+
+
 I'm looking for a unique, a distinctive brand name for a Publishing company that publishes non-fiction books, puzzle books, crafts, arts, coloring books, calendars etc in printable and digital formats for kids, teens, and adults to be sold on Etsy, KDP, ebay and Amazon. The names should be unique, sound good, easy to remember, and no possibility of IP rights conflict.
 
 Find 10 good company names and available website for my Publishing company.
@@ -73,34 +95,6 @@ A number of futuristic-sounding candidates should be tested on IP Australia Firs
 - Open to any distinctive approach
 
 ---
-## Company Profile
-
-**Company Name**: IDEVANTA
-
-PUBLISHING & CREATIVE HOUSE
-
-Ideas that inspire. Knowledge that grows.
-
-### Publishing divisions
-
-Idevanta Books
-Non-fiction and educational books
-Idevanta Puzzles
-Puzzle and activity books
-Idevanta Creative
-Art, crafts and colouring
-Idevanta Living
-Calendars, journals and planners
-
-Evrin Books
-Non-fiction and educational books
-Evrin Puzzles
-Puzzle and activity books
-Evrin Creative
-Art, crafts and colouring
-Evrin Living
-Calendars, journals and planners
-
 ---
 
 I need to register a Publishing company that publishes non-fiction books, puzzle books, crafts, arts, coloring books, calendars etc in printable and digital formats for kids, teens, and adults to be sold on Etsy, KDP, ebay and Amazon. I'm at `https://register.business.gov.au/registration/type`. Should I select:
