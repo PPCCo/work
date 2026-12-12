@@ -1,0 +1,46 @@
+{
+  "$schema": "../etsy-clip.schema.json",
+  "name": "carousel",
+  "description": "3-D turntable: each product pauses front-and-centre (hero), then the ring turns. One full revolution, so the end frame matches the start — a seamless loop. First frame already shows a product.",
+  "inputs": {
+    "background": "../demo-assets/bg/background.jpg",
+    "products": "../demo-assets/products"
+  },
+  "output": { "preset": "etsy-square", "duration": 10, "poster-at": 0.5 },
+  "background": { "fit": "cover", "blur": "0.3%", "vignette": 0.2 },
+  "products": {
+    "choreography": "carousel",
+    "size": { "max-width": "42%", "max-height": "46%" },
+    "style": {
+      "corner-radius": "0.6%",
+      "shadow": { "blur": "2%", "offset-y": "1.6%", "color": "#00000059" }
+    },
+    "carousel": {
+      "path": "ellipse",
+      "mode": "step",
+      "direction": "ccw",
+      "revolutions": 1,
+      "move-ratio": 0.38,
+      "easing": "ease-in-out-cubic",
+      "center": ["50%", "45%"],
+      "radius-x": "29%",
+      "radius-y": "10%",
+      "front-scale": 1.0,
+      "back-scale": 0.5,
+      "back-opacity": 0.8
+    }
+  },
+  "foreground-images": [
+    { "id": "logo", "file-path": "../demo-assets/logo/logo.png", "width": "12%", "anchor": "top-left", "margin": "5%" },
+    { "id": "ribbon", "file-path": "../demo-assets/brand/ribbon.png", "width": "100%", "anchor": "bottom", "y": "96%" }
+  ],
+  "foreground-text": [
+    { "id": "headline", "file-path": "../demo-assets/text/headline.txt", "attach-to": "ribbon", "size": "5%", "color": "#FFF6E6" },
+    {
+      "id": "badge", "file-path": "../demo-assets/text/badge.txt", "anchor": "top-right", "margin": "6%",
+      "size": "2.8%", "transform": "uppercase", "color": "#1C2E40",
+      "shadow": { "enabled": false },
+      "box": { "enabled": true, "color": "#F2C460", "radius": "0.5em" }
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "$schema": "../etsy-clip.schema.json",
+  "name": "reference",
+  "description": "Every option spelled out (values shown are the defaults unless marked CHANGED). Copy this as the starting point for a new template.",
+  "_comment": "Keys starting with _ are ignored. Delete anything you don't need — missing keys fall back to the built-in defaults.",
+
+  "inputs": {
+    "background": "../demo-assets/bg/background-xmas.jpg",
+    "products": "../demo-assets/products"
+  },
+
+  "output": {
+    "preset": "etsy-4x3",
+    "_preset_note": "CHANGED (default null → width/height below). Presets: etsy-square, etsy-4x3, landscape-16x9, portrait-4x5, vertical-9x16, pinterest-2x3",
+    "width": 1080,
+    "height": 1080,
+    "fps": 30,
+    "duration": 9,
+    "format": "mp4",
+    "codec": null,
+    "quality": "high",
+    "crf": null,
+    "encoder-preset": "veryfast",
+    "max-file-size-mb": 100,
+    "fade-in": 0,
+    "fade-out": 0,
+    "fade-color": "#000000",
+    "safe-area": "6%",
+    "poster-at": 4.0,
+    "gif-fps": 15,
+    "gif-width": 540,
+    "platform-check": "etsy"
+  },
+
+  "background": {
+    "color": "#F3EEE7",
+    "fit": "cover",
+    "focus": ["50%", "50%"],
+    "blur": 0,
+    "dim": null,
+    "vignette": 0.15,
+    "ken-burns": {
+      "zoom-from": 1.0,
+      "zoom-to": 1.06,
+      "pan-from": ["50%", "50%"],
+      "pan-to": ["50%", "50%"],
+      "easing": "linear",
+      "yoyo": false
+    }
+  },
+
+  "products": {
+    "choreography": "stagger",
+    "trim": true,
+    "z-order": "index",
+    "size": { "max-width": "50%", "max-height": "55%" },
+    "style": {
+      "apply-to": "opaque",
+      "corner-radius": 0,
+      "border": { "width": "0.6%", "color": "#FFFFFF" },
+      "shadow": { "enabled": true, "color": "#0000005A", "blur": "1.6%", "offset-x": 0, "offset-y": "1.2%" }
+    },
+    "layout": {
+      "type": "scatter",
+      "area": ["8%", "16%", "92%", "80%"],
+      "center": ["50%", "50%"],
+      "gap": "4%",
+      "columns": 4,
+      "fan-angle": 24,
+      "fan-spread": "42%",
+      "fan-arc": "4%",
+      "scatter-rotation": 9,
+      "seed": 7,
+      "slots": [
+        { "x": "30%", "y": "45%", "rotation": -6, "scale": 1, "width": "40%", "height": "50%" }
+      ]
+    },
+    "timing": {
+      "lead-in": 0.3,
+      "lead-out": 0.3,
+      "overlap": 0,
+      "stagger": 0.25,
+      "exit-order": "same",
+      "last-stays": false
+    },
+    "enter": {
+      "from": "bottom",
+      "distance": "6%",
+      "duration": 0.7,
+      "easing": "ease-out-cubic",
+      "opacity": null,
+      "scale": 1.0,
+      "rotation": 0
+    },
+    "hold": {
+      "zoom-to": 1.0,
+      "drift-x": 0,
+      "drift-y": 0,
+      "rotate-by": 0,
+      "float": { "amplitude": "0.4%", "period": 3 }
+    },
+    "exit": {
+      "to": "top",
+      "distance": "6%",
+      "duration": 0.6,
+      "easing": "ease-in-cubic",
+      "opacity": null,
+      "scale": 1.0,
+      "rotation": 0
+    },
+    "carousel": {
+      "_comment": "Only used when choreography = carousel.",
+      "path": "ellipse",
+      "mode": "step",
+      "direction": null,
+      "revolutions": 1,
+      "move-ratio": 0.4,
+      "easing": null,
+      "center": ["50%", "48%"],
+      "radius-x": "30%",
+      "radius-y": "9%",
+      "front-scale": 1.0,
+      "back-scale": 0.55,
+      "back-opacity": 0.75,
+      "gap": "4%"
+    }
+  },
+
+  "foreground-images": [
+    {
+      "id": "logo",
+      "file-path": "../demo-assets/logo/logo.png",
+      "width": "10%",
+      "height": null,
+      "fit": "contain",
+      "focus": ["50%", "50%"],
+      "anchor": "top-left",
+      "x": null,
+      "y": null,
+      "margin": "4%",
+      "opacity": 1,
+      "rotation": 0,
+      "start": 0,
+      "end": null,
+      "shadow": { "enabled": true, "color": "#00000066", "blur": 8, "offset-x": 0, "offset-y": 4 },
+      "enter": { "effect": "none" },
+      "exit": { "effect": "none" }
+    },
+    {
+      "id": "ribbon",
+      "file-path": "../demo-assets/brand/ribbon-green.png",
+      "width": "100%",
+      "anchor": "bottom",
+      "y": "103%",
+      "start": 0.2,
+      "enter": { "effect": "wipe", "from": "left", "duration": 0.8, "easing": "ease-out-cubic" }
+    }
+  ],
+
+  "foreground-text": [
+    {
+      "id": "headline",
+      "file-path": "../demo-assets/text/headline.txt",
+      "attach-to": "ribbon",
+      "font": ["/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
+      "font-weight": "bold",
+      "font-index": 0,
+      "font-variation": null,
+      "size": "5.5%",
+      "min-size": 11,
+      "auto-fit": true,
+      "max-width": "90%",
+      "max-height": null,
+      "color": "#FFF6E6",
+      "align": "center",
+      "line-spacing": 1.15,
+      "transform": "none",
+      "stroke": { "width": 0, "color": "#000000" },
+      "shadow": { "enabled": true, "color": "#00000066", "blur": 4, "offset-x": 0, "offset-y": 2 },
+      "box": { "enabled": false, "color": "#000000A6", "padding-x": "0.6em", "padding-y": "0.35em", "radius": "0.3em" },
+      "direction": null,
+      "language": null,
+      "anchor": "center",
+      "x": null,
+      "y": null,
+      "opacity": 1,
+      "rotation": 0,
+      "start": 0.9,
+      "end": null,
+      "enter": { "effect": "typewriter", "duration": 1.2 },
+      "exit": { "effect": "none" }
+    },
+    {
+      "id": "badge",
+      "file-path": "../demo-assets/text/badge.txt",
+      "anchor": "top-right",
+      "margin": "5%",
+      "size": "3%",
+      "transform": "uppercase",
+      "color": "#1C2E40",
+      "shadow": { "enabled": false },
+      "box": { "enabled": true, "color": "#F2C460", "radius": "0.5em" },
+      "start": 0.5,
+      "end": -0.3,
+      "enter": { "effect": "slide", "from": "right", "distance": "6%", "duration": 0.6, "fade": true },
+      "exit": { "effect": "fade", "duration": 0.3 }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "../etsy-clip.schema.json",
+  "name": "fade-in",
+  "description": "One hero product at a time, cross-dissolving with a slow push-in on each (classic 'photo slideshow done right'). Headline fades in and out so the loop restarts cleanly.",
+  "inputs": {
+    "background": "../demo-assets/bg/background-xmas.jpg",
+    "products": "../demo-assets/products"
+  },
+  "output": { "preset": "etsy-square", "duration": 9, "poster-at": 1.6 },
+  "background": { "fit": "cover", "blur": "0.4%", "dim": "#00000014" },
+  "products": {
+    "choreography": "sequence",
+    "size": { "max-width": "64%", "max-height": "60%" },
+    "layout": { "type": "center", "center": ["50%", "50%"] },
+    "style": { "shadow": { "blur": "2.4%", "offset-y": "1.6%", "color": "#00000059" } },
+    "timing": { "lead-in": 0.0, "lead-out": 0.0, "overlap": 1.0 },
+    "enter": { "from": "none", "opacity": 0, "scale": 0.96, "duration": 1.0, "easing": "ease-out-sine" },
+    "hold": { "zoom-to": 1.05 },
+    "exit": { "to": "none", "opacity": 0, "scale": 1.02, "duration": 1.0, "easing": "ease-in-sine" }
+  },
+  "foreground-images": [
+    { "id": "logo", "file-path": "../demo-assets/logo/logo.png", "width": "12%", "anchor": "bottom-right", "margin": "4%" }
+  ],
+  "foreground-text": [
+    {
+      "id": "headline", "file-path": "../demo-assets/text/headline.txt",
+      "anchor": "top", "margin": "6%", "size": "4.6%", "max-width": "80%", "color": "#FFFFFF",
+      "box": { "enabled": true, "color": "#1C2E40D9", "radius": "0.4em" },
+      "start": 0.3, "end": -0.3,
+      "enter": { "effect": "fade", "duration": 0.8 },
+      "exit": { "effect": "fade", "duration": 0.6 }
+    },
+    {
+      "id": "subline", "file-path": "../demo-assets/text/subline.txt",
+      "anchor": "bottom-left", "margin": "6%", "size": "3%", "color": "#1C2E40", "font-weight": "regular",
+      "shadow": { "enabled": true, "color": "#FFFFFF99", "blur": 3, "offset-y": 0 },
+      "start": 0.8, "end": -0.3,
+      "enter": { "effect": "slide", "from": "left", "distance": "3%", "duration": 0.7 },
+      "exit": { "effect": "fade", "duration": 0.5 }
+    }
+  ]
+}

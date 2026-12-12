@@ -1,0 +1,41 @@
+{
+  "$schema": "../etsy-clip.schema.json",
+  "name": "transform-scale",
+  "description": "Products pop into a grid from nothing with a springy overshoot, breathe with a gentle push-in, then shrink away in reverse order. Punchy — good for bundles and 'what you get' listings.",
+  "inputs": {
+    "background": "../demo-assets/bg/background-xmas.jpg",
+    "products": "../demo-assets/products"
+  },
+  "output": { "preset": "etsy-square", "duration": 8, "poster-at": 4.0 },
+  "background": { "fit": "cover", "dim": "#1C2E4024" },
+  "products": {
+    "choreography": "stagger",
+    "size": { "max-width": "44%", "max-height": "44%" },
+    "layout": { "type": "grid", "columns": 2, "area": ["8%", "17%", "92%", "82%"], "gap": "3%" },
+    "style": {
+      "border": { "width": "0.6%", "color": "#FFFFFF" },
+      "corner-radius": "0.5%",
+      "shadow": { "blur": "1.6%", "offset-y": "1.1%", "color": "#00000059" }
+    },
+    "timing": { "lead-in": 0.25, "lead-out": 0.3, "stagger": 0.18, "exit-order": "reverse" },
+    "enter": { "from": "none", "scale": 0, "opacity": 0, "duration": 0.7, "easing": "ease-out-back" },
+    "hold": { "zoom-to": 1.04 },
+    "exit": { "to": "none", "scale": 0, "opacity": 0, "duration": 0.45, "easing": "ease-in-back" }
+  },
+  "foreground-images": [
+    { "id": "logo", "file-path": "../demo-assets/logo/logo.png", "width": "11%", "anchor": "top-left", "margin": "4%" },
+    { "id": "ribbon", "file-path": "../demo-assets/brand/ribbon-green.png", "width": "100%", "anchor": "bottom", "y": "102%" }
+  ],
+  "foreground-text": [
+    { "id": "headline", "file-path": "../demo-assets/text/headline.txt", "attach-to": "ribbon", "size": "5%", "color": "#FFF6E6" },
+    {
+      "id": "badge", "file-path": "../demo-assets/text/badge.txt", "anchor": "top-right", "margin": "5%",
+      "size": "2.8%", "transform": "uppercase", "color": "#1C2E40",
+      "shadow": { "enabled": false },
+      "box": { "enabled": true, "color": "#F2C460", "radius": "0.5em" },
+      "start": 1.2, "end": -0.3,
+      "enter": { "effect": "zoom", "scale": 1.6, "duration": 0.45, "easing": "ease-out-cubic" },
+      "exit": { "effect": "fade", "duration": 0.3 }
+    }
+  ]
+}

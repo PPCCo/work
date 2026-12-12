@@ -1,0 +1,5 @@
+# one product image per line; paths are relative to this file
+../products/01-mandala-page.png
+../products/02-geometric-print.png
+../products/03-sunset-print.png
+../products/04-ornament-cutout.png

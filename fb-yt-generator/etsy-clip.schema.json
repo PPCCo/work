@@ -1,0 +1,1721 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/etsy-clip.schema.json",
+  "title": "etsy_clip template",
+  "description": "One template = one reusable motion style. Every key is optional; anything left out falls back to the defaults built into etsy_clip.py (shown here as `default`). Layers render bottom→top: background → products → foreground-images (in listed order) → foreground-text (in listed order). LENGTHS: a number is pixels; '12%' is a percentage of the relevant reference (width for x/widths, height for y/heights/font size, the shorter canvas side for gaps, blur and radii; when a text is attached to an element, its x/y/max-width/max-height use that element's box); text settings also accept '0.5em' (multiple of the font size). TIME is in seconds. ROTATION is in degrees, positive = clockwise. DIRECTIONS are keywords (top, top-right, right, …, top-left, none) or compass degrees (0 = top, 90 = right, 180 = bottom, 270 = left). Keys starting with '_' or '$' are ignored (use '_comment' for notes). Images are only ever scaled uniformly: 'cover' crops, nothing is stretched.",
+  "type": "object",
+  "additionalProperties": false,
+  "patternProperties": {
+    "^[_$]": {}
+  },
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Used for the default output file name (out/<name>.<format>)."
+    },
+    "description": {
+      "type": "string"
+    },
+    "version": {
+      "type": [
+        "string",
+        "number"
+      ]
+    },
+    "inputs": {
+      "type": "object",
+      "description": "Default media for this template. Relative paths resolve against the template file's folder. -b / -p on the command line override these.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[_$]": {}
+      },
+      "properties": {
+        "background": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Background image path."
+        },
+        "products": {
+          "description": "A folder (images sorted naturally), a .txt list (one path per line, '#' comments, paths relative to the .txt), one file, or an array of any of these.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[_$]": {}
+      },
+      "properties": {
+        "preset": {
+          "enum": [
+            "etsy-square",
+            "etsy-4x3",
+            "landscape-16x9",
+            "portrait-4x5",
+            "vertical-9x16",
+            "pinterest-2x3",
+            null
+          ],
+          "description": "Sets width/height. etsy-square 1080×1080 (safest for Etsy crops), etsy-4x3 1440×1080, landscape-16x9 1920×1080, portrait-4x5 1080×1350, vertical-9x16 1080×1920, pinterest-2x3 1000×1500."
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 64,
+          "default": 1080,
+          "description": "Ignored when preset is set. Odd values are rounded down to even."
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 64,
+          "default": 1080
+        },
+        "fps": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 120,
+          "default": 30
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 8,
+          "description": "Seconds. Etsy accepts 5–15 s; 7–10 s is the sweet spot."
+        },
+        "format": {
+          "enum": [
+            "mp4",
+            "mov",
+            "webm",
+            "gif"
+          ],
+          "default": "mp4"
+        },
+        "codec": {
+          "enum": [
+            "h264",
+            "hevc",
+            "vp9",
+            "prores",
+            null
+          ],
+          "description": "Default: h264 for mp4/mov, vp9 for webm. prores = editing master (.mov)."
+        },
+        "quality": {
+          "enum": [
+            "high",
+            "balanced",
+            "small"
+          ],
+          "default": "high",
+          "description": "Maps to a CRF per codec (h264: 18/21/24)."
+        },
+        "crf": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 63,
+          "description": "Explicit CRF; overrides quality."
+        },
+        "encoder-preset": {
+          "enum": [
+            "ultrafast",
+            "superfast",
+            "veryfast",
+            "faster",
+            "fast",
+            "medium",
+            "slow",
+            "slower",
+            "veryslow"
+          ],
+          "default": "veryfast",
+          "description": "x264/x265 speed vs. file size. Visual quality is set by CRF; slower presets only make the file smaller."
+        },
+        "max-file-size-mb": {
+          "type": "number",
+          "default": 100,
+          "description": "Warn if the result is larger (Etsy limit: 100 MB)."
+        },
+        "fade-in": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0,
+          "description": "Fade the whole frame in from fade-color (seconds). Leave 0 for looping listing videos."
+        },
+        "fade-out": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        },
+        "fade-color": {
+          "$ref": "#/$defs/color",
+          "default": "#000000"
+        },
+        "safe-area": {
+          "$ref": "#/$defs/length",
+          "default": "6%",
+          "description": "Margin (of the shorter side) kept clear of critical content; used by product layouts and drawn by --guides."
+        },
+        "poster-at": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Also save a PNG still of this moment (<output>.poster.png) — reuse it as a listing photo."
+        },
+        "gif-fps": {
+          "type": "number",
+          "default": 15
+        },
+        "gif-width": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "default": 540
+        },
+        "platform-check": {
+          "enum": [
+            "etsy",
+            "tiktok",
+            "instagram-reels",
+            "youtube-shorts",
+            "facebook",
+            "pinterest",
+            "none"
+          ],
+          "default": "etsy",
+          "description": "Legacy switch (etsy | none); accepts any platform name. `platform` wins when both are set."
+        },
+        "platform": {
+          "enum": [
+            "etsy",
+            "tiktok",
+            "instagram-reels",
+            "youtube-shorts",
+            "facebook",
+            "pinterest",
+            null
+          ],
+          "description": "Sets the platform's checks: target length, 1080×1920 + stereo AAC for social, UI safe-zone shading (--guides), the ad audit, and the default product-layout area. Also lets elements use \"space\": \"safe\". Supersedes platform-check."
+        },
+        "safe-zone": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/length"
+          },
+          "description": "Override the platform's UI-safe margins: [top, right, bottom, left] in px or %. Default: the platform's built-in zone (px values are for 1080×1920 and scale with the canvas)."
+        },
+        "audio": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[_$]": {}
+          },
+          "description": "Stereo AAC soundtrack (Etsy strips audio, so leave disabled there). With no file-path a royalty-free track is synthesised (clip_audio.py, needs numpy). Sound effects are auto-synced to your timeline. The mix is loudness-normalised (2-pass EBU R128) and encoded AAC-LC 48 kHz stereo.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "file-path": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Your own licensed music (mp3/wav/m4a/…). Looped/trimmed to the clip length. Relative paths resolve against the template folder."
+            },
+            "start-offset": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0,
+              "description": "Seconds to skip at the start of file-path."
+            },
+            "synth": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Built-in music generator (used when file-path is empty).",
+              "properties": {
+                "style": {
+                  "enum": [
+                    "pulse",
+                    "bright",
+                    "warm",
+                    "smooth",
+                    "calm"
+                  ],
+                  "default": "pulse",
+                  "description": "pulse = four-on-the-floor, punchy (TikTok); bright = bouncy marimba; warm = lifestyle; smooth = strummed, friendly; calm = pads + bells."
+                },
+                "bpm": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 50,
+                  "maximum": 180
+                },
+                "key": {
+                  "enum": [
+                    "C",
+                    "C#",
+                    "Db",
+                    "D",
+                    "D#",
+                    "Eb",
+                    "E",
+                    "F",
+                    "F#",
+                    "Gb",
+                    "G",
+                    "G#",
+                    "Ab",
+                    "A",
+                    "A#",
+                    "Bb",
+                    "B"
+                  ],
+                  "default": "A"
+                },
+                "mode": {
+                  "enum": [
+                    "major",
+                    "minor",
+                    null
+                  ]
+                },
+                "prog": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 6
+                  },
+                  "description": "Chord roots as scale degrees (0 = I). Default per style."
+                },
+                "seed": {
+                  "type": "integer",
+                  "default": 1,
+                  "description": "Same seed = same track."
+                },
+                "music-volume": {
+                  "type": "number",
+                  "minimum": 0,
+                  "default": 1
+                },
+                "drum-volume": {
+                  "type": "number",
+                  "minimum": 0,
+                  "default": 1
+                },
+                "intro-impact": {
+                  "type": "boolean",
+                  "default": true,
+                  "description": "Sub-boom on frame 0 — the audible half of the hook."
+                },
+                "end-ding": {
+                  "type": "boolean",
+                  "default": true,
+                  "description": "Success chime near the CTA."
+                },
+                "end-ding-before": {
+                  "type": "number",
+                  "default": 3.2,
+                  "description": "Seconds before the end the chime plays."
+                }
+              }
+            },
+            "volume": {
+              "type": "number",
+              "minimum": 0,
+              "default": 1.0,
+              "description": "Gain on file-path music before normalisation."
+            },
+            "loudness": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": -14.0,
+              "description": "Integrated loudness target in LUFS. −14 is the usual social-video convention (platforms do not all publish a number); null skips normalisation."
+            },
+            "true-peak": {
+              "type": "number",
+              "default": -1.5,
+              "description": "dBTP ceiling."
+            },
+            "fade-in": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "fade-out": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0.8
+            },
+            "bitrate": {
+              "type": "string",
+              "default": "192k",
+              "description": "AAC bitrate (Meta asks for ≥128k)."
+            },
+            "sample-rate": {
+              "type": "integer",
+              "enum": [
+                44100,
+                48000
+              ],
+              "default": 48000
+            },
+            "sfx": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "volume": {
+                  "type": "number",
+                  "minimum": 0,
+                  "default": 0.8
+                },
+                "auto": {
+                  "type": "boolean",
+                  "default": true,
+                  "description": "Add whooshes/pops/ticks where products and elements enter. Per element: set \"sfx\"."
+                }
+              }
+            },
+            "events": {
+              "type": "array",
+              "description": "Extra cues. at < 0 counts back from the end.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "at",
+                  "type"
+                ],
+                "properties": {
+                  "at": {
+                    "type": "number"
+                  },
+                  "type": {
+                    "enum": [
+                      "whoosh",
+                      "pop",
+                      "tick",
+                      "ding",
+                      "impact",
+                      "riser"
+                    ]
+                  },
+                  "dur": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "riser/whoosh length in s."
+                  },
+                  "gain": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "pan": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "background": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[_$]": {}
+      },
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/color",
+          "default": "#F3EEE7",
+          "description": "Fill when there is no image, and behind 'contain'."
+        },
+        "fit": {
+          "enum": [
+            "cover",
+            "contain",
+            "blur-fill"
+          ],
+          "default": "cover",
+          "description": "cover = fill and crop (focus decides what is kept); contain = whole image on 'color'; blur-fill = whole image over a blurred cover copy of itself."
+        },
+        "focus": {
+          "$ref": "#/$defs/point",
+          "default": [
+            "50%",
+            "50%"
+          ],
+          "description": "Point of the image (in % of the image) kept centred when cropping."
+        },
+        "blur": {
+          "$ref": "#/$defs/length",
+          "default": 0,
+          "description": "Gaussian blur radius — pushes the background back so products pop."
+        },
+        "dim": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/color"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Colour overlay with alpha, e.g. '#00000040', for text legibility."
+        },
+        "vignette": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0,
+          "description": "Darkened corners, 0–1. 0.15–0.3 is subtle."
+        },
+        "ken-burns": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Slow zoom/pan on the background. Zoom ≥ 1.0. pan-* are points in % of the image.",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[_$]": {}
+          },
+          "properties": {
+            "zoom-from": {
+              "type": "number",
+              "minimum": 1,
+              "default": 1.0
+            },
+            "zoom-to": {
+              "type": "number",
+              "minimum": 1,
+              "default": 1.08
+            },
+            "pan-from": {
+              "$ref": "#/$defs/point",
+              "default": [
+                "50%",
+                "50%"
+              ]
+            },
+            "pan-to": {
+              "$ref": "#/$defs/point",
+              "default": [
+                "50%",
+                "50%"
+              ]
+            },
+            "easing": {
+              "$ref": "#/$defs/easing",
+              "default": "linear"
+            },
+            "yoyo": {
+              "type": "boolean",
+              "default": false,
+              "description": "Zoom/pan to the end values at the midpoint and back again, so a looping video has no jump."
+            }
+          }
+        }
+      }
+    },
+    "products": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[_$]": {}
+      },
+      "properties": {
+        "choreography": {
+          "enum": [
+            "sequence",
+            "stagger",
+            "carousel"
+          ],
+          "default": "stagger",
+          "description": "sequence = one product at a time (enter → hold → exit → next; 'overlap' crossfades). stagger = all products on a layout, entering/exiting one after another. carousel = continuous or step-wise rotation (see 'carousel'); enter/exit/timing are ignored."
+        },
+        "trim": {
+          "type": "boolean",
+          "default": true,
+          "description": "Crop fully transparent borders from PNG cut-outs so sizes are consistent."
+        },
+        "z-order": {
+          "enum": [
+            "index",
+            "reverse"
+          ],
+          "default": "index",
+          "description": "index = later products draw on top."
+        },
+        "size": {
+          "type": "object",
+          "description": "Each product is fitted (aspect ratio kept) inside this box, and inside its layout cell.",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[_$]": {}
+          },
+          "properties": {
+            "max-width": {
+              "$ref": "#/$defs/length",
+              "default": "50%"
+            },
+            "max-height": {
+              "$ref": "#/$defs/length",
+              "default": "55%"
+            }
+          }
+        },
+        "style": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[_$]": {}
+          },
+          "properties": {
+            "apply-to": {
+              "enum": [
+                "opaque",
+                "all"
+              ],
+              "default": "opaque",
+              "description": "Which product images get border and corner-radius. opaque (default) leaves transparent cut-outs (PNG with alpha) as clean cut-outs; all frames everything."
+            },
+            "corner-radius": {
+              "$ref": "#/$defs/length",
+              "default": 0
+            },
+            "border": {
+              "type": "object",
+              "description": "A mat/frame around each product — makes flat printables read as physical prints.",
+              "additionalProperties": false,
+              "properties": {
+                "width": {
+                  "$ref": "#/$defs/length",
+                  "default": 0
+                },
+                "color": {
+                  "$ref": "#/$defs/color",
+                  "default": "#FFFFFF"
+                }
+              }
+            },
+            "shadow": {
+              "$ref": "#/$defs/shadow"
+            }
+          }
+        },
+        "layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[_$]": {}
+          },
+          "properties": {
+            "type": {
+              "enum": [
+                "auto",
+                "center",
+                "row",
+                "column",
+                "grid",
+                "fan",
+                "scatter",
+                "stack",
+                "custom"
+              ],
+              "default": "auto",
+              "description": "auto = center for sequence, row (≤3) or grid for stagger. fan = overlapping cards on an arc; scatter = grid with random jitter/rotation; stack = loose pile; custom = your own 'slots'."
+            },
+            "area": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "$ref": "#/$defs/length"
+              },
+              "minItems": 4,
+              "maxItems": 4,
+              "description": "[x0, y0, x1, y1] box the layout fills (row/column/grid/scatter). Default: canvas minus safe-area. Keep it clear of ribbons and logos."
+            },
+            "center": {
+              "$ref": "#/$defs/point",
+              "default": [
+                "50%",
+                "50%"
+              ]
+            },
+            "gap": {
+              "$ref": "#/$defs/length",
+              "default": "4%"
+            },
+            "columns": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "fan-angle": {
+              "type": "number",
+              "default": 24,
+              "description": "Total spread of rotations across the fan, degrees."
+            },
+            "fan-spread": {
+              "$ref": "#/$defs/length",
+              "default": "42%",
+              "description": "Horizontal distance between the first and last card."
+            },
+            "fan-arc": {
+              "$ref": "#/$defs/length",
+              "default": "4%",
+              "description": "How much the outer cards drop."
+            },
+            "scatter-rotation": {
+              "type": "number",
+              "default": 10
+            },
+            "seed": {
+              "type": "integer",
+              "default": 7,
+              "description": "Random seed for scatter/stack — same seed, same arrangement."
+            },
+            "slots": {
+              "type": "array",
+              "description": "For type 'custom'. Product i uses slot i (cycled).",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "x": {
+                    "$ref": "#/$defs/length"
+                  },
+                  "y": {
+                    "$ref": "#/$defs/length"
+                  },
+                  "rotation": {
+                    "type": "number"
+                  },
+                  "scale": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "width": {
+                    "$ref": "#/$defs/length"
+                  },
+                  "height": {
+                    "$ref": "#/$defs/length"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "timing": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[_$]": {}
+          },
+          "properties": {
+            "lead-in": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0.3,
+              "description": "Seconds before the first product starts."
+            },
+            "lead-out": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0.3
+            },
+            "overlap": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0,
+              "description": "sequence: seconds the next product overlaps the previous one (crossfade)."
+            },
+            "stagger": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0.25,
+              "description": "stagger: delay between consecutive products."
+            },
+            "exit-order": {
+              "enum": [
+                "same",
+                "reverse",
+                "together"
+              ],
+              "default": "same"
+            },
+            "last-stays": {
+              "type": "boolean",
+              "default": false,
+              "description": "sequence: the final product stays as the end frame (breaks a seamless loop)."
+            }
+          }
+        },
+        "enter": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/motionIn"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How products arrive. null = already in place at their start time."
+        },
+        "exit": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/motionOut"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How products leave. null = they stay to the end (stacking build-up)."
+        },
+        "hold": {
+          "type": "object",
+          "description": "Life while resting, so nothing ever looks frozen.",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[_$]": {}
+          },
+          "properties": {
+            "zoom-to": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "default": 1.0,
+              "description": "Scale reached by the end of the hold (1.04 = gentle push-in)."
+            },
+            "drift-x": {
+              "$ref": "#/$defs/length",
+              "default": 0
+            },
+            "drift-y": {
+              "$ref": "#/$defs/length",
+              "default": 0
+            },
+            "rotate-by": {
+              "type": "number",
+              "default": 0
+            },
+            "float": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "amplitude": {
+                  "$ref": "#/$defs/length",
+                  "default": 0,
+                  "description": "Vertical bob (of canvas height). 0.4–0.8% is subtle."
+                },
+                "period": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "default": 3
+                }
+              }
+            }
+          }
+        },
+        "carousel": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[_$]": {}
+          },
+          "properties": {
+            "path": {
+              "enum": [
+                "ellipse",
+                "linear"
+              ],
+              "default": "ellipse",
+              "description": "ellipse = 3-D turntable with depth scaling; linear = conveyor belt (products repeat to fill the screen)."
+            },
+            "mode": {
+              "enum": [
+                "step",
+                "continuous"
+              ],
+              "default": "step",
+              "description": "step = pause each product at the front (hero), then rotate; continuous = constant motion."
+            },
+            "direction": {
+              "enum": [
+                "cw",
+                "ccw",
+                "left",
+                "right",
+                "up",
+                "down",
+                null
+              ],
+              "description": "ellipse: cw/ccw (default ccw). linear: left/right/up/down (default left)."
+            },
+            "revolutions": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "default": 1,
+              "description": "Whole numbers loop seamlessly."
+            },
+            "move-ratio": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 1,
+              "default": 0.4,
+              "description": "step mode: share of each step spent moving (rest is the hero hold)."
+            },
+            "easing": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/easing"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Default ease-in-out-cubic (step) / linear (continuous)."
+            },
+            "center": {
+              "$ref": "#/$defs/point",
+              "default": [
+                "50%",
+                "48%"
+              ]
+            },
+            "radius-x": {
+              "$ref": "#/$defs/length",
+              "default": "30%"
+            },
+            "radius-y": {
+              "$ref": "#/$defs/length",
+              "default": "9%"
+            },
+            "front-scale": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "default": 1.0
+            },
+            "back-scale": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "default": 0.55
+            },
+            "back-opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.75
+            },
+            "gap": {
+              "$ref": "#/$defs/length",
+              "default": "4%",
+              "description": "linear: space between products."
+            }
+          }
+        }
+      }
+    },
+    "foreground-images": {
+      "description": "Overlays above the products and below all text (logo, ribbon, badge, frame). Array (drawn in order) or an object keyed by id.",
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/imageElement"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/imageElement"
+          }
+        }
+      ]
+    },
+    "foreground-text": {
+      "description": "Text layers read from .txt files — the top-most layers, drawn in listed order (later = on top). Array or object keyed by id.",
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/textElement"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/textElement"
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "length": {
+      "description": "Pixels (number), percentage ('12%'), or em for text ('0.5em').",
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "pattern": "^\\s*-?\\d+(\\.\\d+)?\\s*(%|px|em)?\\s*$"
+        }
+      ]
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/length"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "color": {
+      "description": "'#RGB', '#RRGGBB', '#RRGGBBAA' (alpha last), a CSS name, 'transparent', or [r,g,b(,a)].",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "minItems": 3,
+          "maxItems": 4
+        }
+      ]
+    },
+    "easing": {
+      "description": "linear | ease-in | ease-out | ease-in-out | ease | ease-{in,out,in-out}-{sine,quad,cubic,quart,quint,expo,circ,back,elastic,bounce} | cubic-bezier(x1,y1,x2,y2). Note: CSS 'ease-in' = starts slow, ends fast (use it for exits); for arrivals that settle softly use ease-out-*.",
+      "type": "string",
+      "pattern": "^(linear|ease|smooth|ease-in|ease-out|ease-in-out|ease-(in|out|in-out)-(sine|quad|cubic|quart|quint|expo|circ|back|elastic|bounce)|cubic-bezier\\(\\s*-?[\\d.]+\\s*,\\s*-?[\\d.]+\\s*,\\s*-?[\\d.]+\\s*,\\s*-?[\\d.]+\\s*\\))$"
+    },
+    "direction": {
+      "oneOf": [
+        {
+          "enum": [
+            "top",
+            "top-right",
+            "right",
+            "bottom-right",
+            "bottom",
+            "bottom-left",
+            "left",
+            "top-left",
+            "none",
+            "center"
+          ]
+        },
+        {
+          "type": "number",
+          "description": "Compass degrees: 0 = top, 90 = right, 180 = bottom, 270 = left."
+        }
+      ]
+    },
+    "anchor": {
+      "enum": [
+        "top-left",
+        "top",
+        "top-right",
+        "left",
+        "center",
+        "right",
+        "bottom-left",
+        "bottom",
+        "bottom-right"
+      ]
+    },
+    "motionBase": {
+      "type": "object",
+      "properties": {
+        "duration": {
+          "type": "number",
+          "minimum": 0
+        },
+        "easing": {
+          "$ref": "#/$defs/easing"
+        },
+        "distance": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/length"
+            },
+            {
+              "const": "offscreen"
+            }
+          ],
+          "description": "How far from the rest position (of the shorter side when %), or 'offscreen' to start/end fully outside the frame."
+        },
+        "opacity": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Opacity at the far end of the move. Default: 1 for offscreen moves, else 0 (fade)."
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Scale at the far end (multiplier of rest size; 0 = grow from nothing)."
+        },
+        "rotation": {
+          "type": "number",
+          "description": "Extra rotation at the far end, degrees clockwise."
+        }
+      }
+    },
+    "motionIn": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/motionBase"
+        }
+      ],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/direction",
+          "description": "Side the product comes from."
+        },
+        "duration": {},
+        "easing": {},
+        "distance": {},
+        "opacity": {},
+        "scale": {},
+        "rotation": {}
+      },
+      "patternProperties": {
+        "^[_$]": {}
+      },
+      "additionalProperties": false
+    },
+    "motionOut": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/motionBase"
+        }
+      ],
+      "properties": {
+        "to": {
+          "$ref": "#/$defs/direction",
+          "description": "Side the product leaves towards."
+        },
+        "duration": {},
+        "easing": {},
+        "distance": {},
+        "opacity": {},
+        "scale": {},
+        "rotation": {}
+      },
+      "patternProperties": {
+        "^[_$]": {}
+      },
+      "additionalProperties": false
+    },
+    "shadow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "color": {
+          "$ref": "#/$defs/color",
+          "description": "Include alpha, e.g. '#00000066'."
+        },
+        "blur": {
+          "$ref": "#/$defs/length"
+        },
+        "offset-x": {
+          "$ref": "#/$defs/length"
+        },
+        "offset-y": {
+          "$ref": "#/$defs/length"
+        }
+      }
+    },
+    "elementAnim": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[_$]": {}
+      },
+      "properties": {
+        "effect": {
+          "enum": [
+            "none",
+            "fade",
+            "slide",
+            "pop",
+            "zoom",
+            "wipe",
+            "typewriter"
+          ],
+          "default": "none",
+          "description": "typewriter: text enter only. wipe: reveal from the 'from' edge."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.5
+        },
+        "easing": {
+          "$ref": "#/$defs/easing",
+          "description": "Default: ease-out-cubic in, ease-in-cubic out, ease-out-back for pop, linear for typewriter."
+        },
+        "from": {
+          "$ref": "#/$defs/direction",
+          "default": "bottom",
+          "description": "slide: where it comes from / goes to. wipe: edge the reveal starts at (left/right/top/bottom)."
+        },
+        "distance": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/length"
+            },
+            {
+              "const": "offscreen"
+            }
+          ],
+          "default": "4%",
+          "description": "slide: distance travelled, or 'offscreen' to start/end fully outside the frame."
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0,
+          "description": "pop/zoom start scale (pop default 0.6, zoom default 1.25)."
+        },
+        "fade": {
+          "type": "boolean",
+          "default": true,
+          "description": "slide: fade while moving."
+        }
+      }
+    },
+    "elementCommon": {
+      "type": "object",
+      "properties": {
+        "file-path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "REQUIRED. Relative paths resolve against the template's folder."
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name to reference from attach-to."
+        },
+        "attach-to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "id of an earlier element. Positions become relative to its box and it moves/fades with it (e.g. text on a ribbon)."
+        },
+        "anchor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/anchor"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Which point of this element sits on (x, y). Images default top-left; text defaults center."
+        },
+        "x": {
+          "$ref": "#/$defs/lengthOrNull",
+          "description": "Default: derived from anchor + margin (e.g. bottom-right hugs that corner)."
+        },
+        "y": {
+          "$ref": "#/$defs/lengthOrNull"
+        },
+        "margin": {
+          "$ref": "#/$defs/lengthOrNull",
+          "description": "Gap from the canvas edge when x/y are not given."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1
+        },
+        "rotation": {
+          "type": "number",
+          "default": 0
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        },
+        "end": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Seconds; negative = from the end (-0.5 = half a second before the end). null = until the end."
+        },
+        "enter": {
+          "$ref": "#/$defs/elementAnim"
+        },
+        "exit": {
+          "$ref": "#/$defs/elementAnim"
+        },
+        "space": {
+          "enum": [
+            "canvas",
+            "safe"
+          ],
+          "default": "canvas",
+          "description": "What x/y/margin/width percentages refer to: the whole canvas, or the platform's safe area (output.platform). 'safe' keeps layouts inside the app UI automatically."
+        },
+        "below": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "id of an earlier element: this one is stacked directly beneath it (resting position). x/anchor still apply; y is ignored."
+        },
+        "gap": {
+          "$ref": "#/$defs/length",
+          "default": "1.2%",
+          "description": "Space between this element and the one in `below` (of canvas height)."
+        },
+        "pulse": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "description": "Gentle looping heartbeat (scale) once the enter animation has finished — for CTA buttons.",
+          "properties": {
+            "amplitude": {
+              "type": "number",
+              "default": 0.05,
+              "description": "0.05 = grows 5%."
+            },
+            "period": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "default": 1.0
+            },
+            "delay": {
+              "type": "number",
+              "default": 0
+            }
+          }
+        },
+        "sfx": {
+          "enum": [
+            "whoosh",
+            "pop",
+            "tick",
+            "ding",
+            "impact",
+            "none",
+            null
+          ],
+          "description": "Sound effect on this element's start. Default: whoosh for slide/wipe, pop for pop/zoom, none otherwise."
+        },
+        "ignore-safe-zone": {
+          "type": "boolean",
+          "default": false,
+          "description": "Exempt from the UI-safe-zone audit (full-bleed backgrounds)."
+        }
+      },
+      "required": [
+        "file-path"
+      ]
+    },
+    "imageElement": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/elementCommon"
+        }
+      ],
+      "properties": {
+        "file-path": {},
+        "id": {},
+        "attach-to": {},
+        "anchor": {},
+        "x": {},
+        "y": {},
+        "margin": {},
+        "opacity": {},
+        "rotation": {},
+        "start": {},
+        "end": {},
+        "enter": {},
+        "exit": {},
+        "width": {
+          "$ref": "#/$defs/lengthOrNull",
+          "description": "Give width OR height to keep the aspect ratio; give both to fit inside that box. Default width 18%."
+        },
+        "height": {
+          "$ref": "#/$defs/lengthOrNull"
+        },
+        "fit": {
+          "enum": [
+            "contain",
+            "cover"
+          ],
+          "default": "contain",
+          "description": "With both width and height: contain = fit inside; cover = fill exactly by cropping (never stretching)."
+        },
+        "focus": {
+          "$ref": "#/$defs/point"
+        },
+        "shadow": {
+          "$ref": "#/$defs/shadow"
+        },
+        "space": {},
+        "below": {},
+        "gap": {},
+        "pulse": {},
+        "sfx": {},
+        "ignore-safe-zone": {}
+      },
+      "patternProperties": {
+        "^[_$]": {}
+      },
+      "additionalProperties": false
+    },
+    "textElement": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/elementCommon"
+        }
+      ],
+      "properties": {
+        "file-path": {},
+        "id": {},
+        "attach-to": {},
+        "anchor": {},
+        "x": {},
+        "y": {},
+        "margin": {},
+        "opacity": {},
+        "rotation": {},
+        "start": {},
+        "end": {},
+        "enter": {},
+        "exit": {},
+        "font": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": ".ttf/.otf/.ttc path, or a list tried in order (handy for Mac + Linux). Default: a bold system sans."
+        },
+        "font-weight": {
+          "enum": [
+            "bold",
+            "regular"
+          ],
+          "default": "bold",
+          "description": "Which default font to use when 'font' is not set or not found."
+        },
+        "font-index": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0,
+          "description": "Face index inside a .ttc collection."
+        },
+        "font-variation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Named instance of a variable font, e.g. 'Bold'."
+        },
+        "size": {
+          "$ref": "#/$defs/length",
+          "default": "6%",
+          "description": "Font size; % of canvas height."
+        },
+        "min-size": {
+          "type": "number",
+          "default": 10
+        },
+        "auto-fit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Shrink the font until the wrapped text fits max-width/max-height."
+        },
+        "max-width": {
+          "$ref": "#/$defs/length",
+          "default": "90%",
+          "description": "Wrap width."
+        },
+        "max-height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Default: none, or 80% of the parent box when attached."
+        },
+        "color": {
+          "$ref": "#/$defs/color",
+          "default": "#FFFFFF"
+        },
+        "align": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "default": "center"
+        },
+        "line-spacing": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 1.15
+        },
+        "transform": {
+          "enum": [
+            "none",
+            "uppercase",
+            "lowercase",
+            "title"
+          ],
+          "default": "none"
+        },
+        "stroke": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "width": {
+              "$ref": "#/$defs/length"
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            }
+          }
+        },
+        "shadow": {
+          "$ref": "#/$defs/shadow"
+        },
+        "box": {
+          "type": "object",
+          "description": "Rounded label behind the text (badge/pill).",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "color": {
+              "$ref": "#/$defs/color",
+              "default": "#000000A6"
+            },
+            "padding-x": {
+              "$ref": "#/$defs/length",
+              "default": "0.6em"
+            },
+            "padding-y": {
+              "$ref": "#/$defs/length",
+              "default": "0.35em"
+            },
+            "radius": {
+              "$ref": "#/$defs/length",
+              "default": "0.3em"
+            }
+          }
+        },
+        "direction": {
+          "enum": [
+            "ltr",
+            "rtl",
+            "ttb",
+            null
+          ],
+          "description": "Text direction (needs Pillow with libraqm), e.g. rtl for Arabic/Urdu."
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "BCP-47 code for shaping, e.g. 'ar', 'ur'."
+        },
+        "space": {},
+        "below": {},
+        "gap": {},
+        "pulse": {},
+        "sfx": {},
+        "ignore-safe-zone": {},
+        "bullet": {
+          "anyOf": [
+            {
+              "enum": [
+                "check",
+                "dot",
+                "star",
+                "arrow"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Drawn icon before the text (no font dependency).",
+              "properties": {
+                "shape": {
+                  "enum": [
+                    "check",
+                    "dot",
+                    "star",
+                    "arrow"
+                  ],
+                  "default": "check"
+                },
+                "color": {
+                  "$ref": "#/$defs/color",
+                  "default": "#24B5AE"
+                },
+                "mark": {
+                  "$ref": "#/$defs/color",
+                  "default": "#FFFFFF",
+                  "description": "Tick colour inside a check."
+                },
+                "gap": {
+                  "$ref": "#/$defs/length",
+                  "default": "0.4em"
+                },
+                "scale": {
+                  "type": "number",
+                  "default": 0.95,
+                  "description": "Icon size as a multiple of the font size."
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "each-line": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Treat every non-empty line of the .txt (lines starting # are ignored) as its own element, stacked top-to-bottom and revealed one after another — an animated feature list. Settings on the entry apply to every line.",
+              "properties": {
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0,
+                  "default": 0.4,
+                  "description": "Seconds between lines."
+                },
+                "gap": {
+                  "$ref": "#/$defs/length",
+                  "default": "1.6%"
+                },
+                "sfx": {
+                  "enum": [
+                    "whoosh",
+                    "pop",
+                    "tick",
+                    "ding",
+                    "none"
+                  ],
+                  "default": "tick"
+                }
+              }
+            }
+          ]
+        },
+        "ignore-small": {
+          "type": "boolean",
+          "default": false,
+          "description": "Exempt from the 36 px minimum-size audit (legal/fine print)."
+        }
+      },
+      "patternProperties": {
+        "^[_$]": {}
+      },
+      "additionalProperties": false
+    },
+    "lengthOrNull": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/length"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

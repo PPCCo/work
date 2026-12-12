@@ -1,0 +1,41 @@
+{
+  "$schema": "../etsy-clip.schema.json",
+  "name": "slow",
+  "description": "Calm, premium pacing: long gentle glides in a fan, slow background push-in, subtle float. Loop-safe (overlays static, products leave before the end). Best for wall art, stationery, planners.",
+  "inputs": {
+    "background": "../demo-assets/bg/background-xmas.jpg",
+    "products": "../demo-assets/products"
+  },
+  "output": { "preset": "etsy-square", "fps": 30, "duration": 10, "format": "mp4", "quality": "high", "poster-at": 5.0 },
+  "background": {
+    "fit": "cover",
+    "vignette": 0.22,
+    "ken-burns": { "zoom-from": 1.0, "zoom-to": 1.1, "pan-from": ["44%", "50%"], "pan-to": ["56%", "47%"], "easing": "ease-in-out-sine", "yoyo": true }
+  },
+  "products": {
+    "choreography": "stagger",
+    "size": { "max-width": "33%", "max-height": "44%" },
+    "layout": { "type": "fan", "center": ["50%", "47%"], "fan-angle": 16, "fan-spread": "54%", "fan-arc": "3%" },
+    "style": {
+      "border": { "width": "0.7%", "color": "#FFFFFF" },
+      "shadow": { "blur": "2%", "offset-y": "1.4%", "color": "#0000004D" }
+    },
+    "timing": { "lead-in": 0.4, "lead-out": 0.5, "stagger": 0.55, "exit-order": "same" },
+    "enter": { "from": "bottom", "distance": "5%", "duration": 1.8, "easing": "ease-out-sine", "rotation": -4 },
+    "hold": { "zoom-to": 1.03, "float": { "amplitude": "0.5%", "period": 4 } },
+    "exit": { "to": "top", "distance": "4%", "duration": 1.4, "easing": "ease-in-sine" }
+  },
+  "foreground-images": [
+    { "id": "logo", "file-path": "../demo-assets/logo/logo.png", "width": "12%", "anchor": "top-left", "margin": "5%" },
+    { "id": "ribbon", "file-path": "../demo-assets/brand/ribbon-green.png", "width": "100%", "anchor": "bottom", "y": "102%" }
+  ],
+  "foreground-text": [
+    { "id": "headline", "file-path": "../demo-assets/text/headline.txt", "attach-to": "ribbon", "size": "5%", "color": "#FFF6E6" },
+    {
+      "id": "badge", "file-path": "../demo-assets/text/badge.txt", "anchor": "top-right", "margin": "6%",
+      "size": "2.8%", "transform": "uppercase", "color": "#1C2E40",
+      "shadow": { "enabled": false },
+      "box": { "enabled": true, "color": "#F2C460", "radius": "0.5em" }
+    }
+  ]
+}

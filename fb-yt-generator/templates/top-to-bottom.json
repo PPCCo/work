@@ -1,0 +1,79 @@
+{
+  "$schema": "../etsy-clip.schema.json",
+  "name": "top-to-bottom",
+  "description": "Products drop in from above with a small overshoot, rest, then fall out the bottom as the next one lands — energetic 'drop' rhythm. Products pass behind the ribbon, which sells depth.",
+  "inputs": {
+    "background": "../demo-assets/bg/background-xmas.jpg",
+    "products": "../demo-assets/products"
+  },
+  "output": { "preset": "etsy-square", "duration": 9, "poster-at": 1.5 },
+  "background": { "fit": "cover", "vignette": 0.18 },
+  "products": {
+    "choreography": "sequence",
+    "size": { "max-width": "56%", "max-height": "56%" },
+    "layout": { "type": "center", "center": ["50%", "46%"] },
+    "style": {
+      "border": { "width": "0.8%", "color": "#FFFFFF" },
+      "shadow": { "blur": "2%", "offset-y": "1.8%", "color": "#00000059" }
+    },
+    "timing": { "lead-in": 0.1, "lead-out": 0.1, "overlap": 0.35 },
+    "enter": { "from": "top", "distance": "offscreen", "duration": 0.85, "easing": "ease-out-back", "rotation": -7 },
+    "hold": { "rotate-by": 2, "zoom-to": 1.04 },
+    "exit": { "to": "bottom", "distance": "offscreen", "duration": 0.6, "easing": "ease-in-cubic", "rotation": 8 }
+  },
+  "foreground-images": [
+    { "id": "logo", "file-path": "../demo-assets/logo/logo.png", "width": "12%", "anchor": "top-left", "margin": "5%" },
+    {
+      "id": "ribbon",
+      "file-path": "../demo-assets/brand/ribbon-green.png",
+      "width": "100%",
+      "anchor": "bottom",
+      "y": "103%",
+      "start": 0.2,
+      "enter": { "effect": "wipe", "from": "left", "duration": 0.8, "easing": "ease-out-cubic" }
+    }
+  ],
+
+  "foreground-text": [
+    {
+      "id": "headline",
+      "file-path": "../demo-assets/text/headline.txt",
+      "attach-to": "ribbon",
+      "font": ["/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
+      "font-weight": "bold",
+      "font-index": 0,
+      "font-variation": null,
+      "size": "5.5%",
+      "min-size": 11,
+      "auto-fit": true,
+      "max-width": "90%",
+      "max-height": null,
+      "color": "#FFF6E6",
+      "align": "center",
+      "line-spacing": 1.15,
+      "transform": "none",
+      "stroke": { "width": 0, "color": "#000000" },
+      "shadow": { "enabled": true, "color": "#00000066", "blur": 4, "offset-x": 0, "offset-y": 2 },
+      "box": { "enabled": false, "color": "#000000A6", "padding-x": "0.6em", "padding-y": "0.35em", "radius": "0.3em" },
+      "direction": null,
+      "language": null,
+      "anchor": "center",
+      "x": null,
+      "y": null,
+      "opacity": 1,
+      "rotation": 0,
+      "start": 0.9,
+      "end": null,
+      "enter": { "effect": "typewriter", "duration": 1.2 },
+      "exit": { "effect": "none" }
+    },
+    {
+      "id": "badge", "file-path": "../demo-assets/text/badge.txt", "anchor": "top-right", "margin": "6%",
+      "size": "2.8%", "transform": "uppercase", "color": "#1C2E40", "rotation": 6,
+      "box": { "enabled": true, "color": "#F2C460", "radius": "0.5em" },
+      "start": 0.4, "end": -0.25,
+      "enter": { "effect": "pop", "duration": 0.5 },
+      "exit": { "effect": "fade", "duration": 0.25 }
+    }
+  ]
+}

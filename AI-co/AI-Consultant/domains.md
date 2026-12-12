@@ -1,7 +1,6 @@
 I'm looking for a unique, a distinctive brand name for my AI-powered software engineering and AI transformation and business automation
 
-I'm looking for a unique, a distinctive brand name for my publishing company that publishes 
-
+---
 
 There are four separate things we should check:
 

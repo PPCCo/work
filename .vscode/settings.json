@@ -2,5 +2,15 @@
   "cSpell.words": [
     "journaling",
     "signups"
-  ]
+  ],
+  "workbench.editor.customLabels.enabled": true,
+  "workbench.editor.customLabels.patterns": {
+    "*/AI-co/Evrin/seo/chatgpt/evrin_marketing_seo_playbook.md": "gpt",
+    "*/AI-co/Evrin/seo/gemini.md": "gemini",
+    "*/AI-co/Evrin/seo/claude/Evrin Growth Playbook.md": "Claude",
+    "*/AI-co/Evrin/seo/Summary/seo.md": "seo",
+    "*/AI-co/Evrin/seo/Summary/todo.md": "todo",
+    "*/AI-co/Evrin/seo/Summary/marketing.md": "mkt",
+    "*/AI-co/Evrin/About-Evrin+branding.md": "about"
+  }
 }

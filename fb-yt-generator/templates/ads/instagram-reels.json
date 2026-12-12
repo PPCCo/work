@@ -1,0 +1,225 @@
+{
+  "$schema": "../../etsy-clip.schema.json",
+  "name": "ad-instagram-reels",
+  "description": "Instagram Reels ad, 15 s. Lifestyle pace: hook, product fan, 4-line feature checklist, CTA \"Link in bio\". Warm 108 bpm track. Keeps clear of the tall Reels UI zone.",
+  "inputs": {
+    "background": "../../demo-assets/ads/bg-teal.jpg",
+    "products": "../../demo-assets/products"
+  },
+  "output": {
+    "platform": "instagram-reels",
+    "preset": "vertical-9x16",
+    "duration": 15,
+    "poster-at": 1.0,
+    "audio": {
+      "enabled": true,
+      "synth": {
+        "style": "warm",
+        "bpm": 108,
+        "key": "A",
+        "seed": 7,
+        "end-ding-before": 2.9
+      },
+      "fade-out": 0.6,
+      "events": [
+        {
+          "at": -3.4,
+          "type": "riser",
+          "dur": 0.9
+        }
+      ],
+      "true-peak": -2.5
+    }
+  },
+  "background": {
+    "fit": "cover",
+    "vignette": 0.25
+  },
+  "products": {
+    "choreography": "stagger",
+    "size": {
+      "max-width": "46%",
+      "max-height": "21%"
+    },
+    "layout": {
+      "type": "fan",
+      "center": [
+        "46%",
+        "27%"
+      ]
+    },
+    "style": {
+      "border": {
+        "width": "0.9%",
+        "color": "#FFFFFF"
+      },
+      "corner-radius": "1%",
+      "shadow": {
+        "blur": "2.5%",
+        "offset-y": "1.5%",
+        "color": "#00000066"
+      }
+    },
+    "timing": {
+      "lead-in": 0.0,
+      "lead-out": 0.3,
+      "stagger": 0.35,
+      "exit-order": "together"
+    },
+    "enter": {
+      "from": "bottom",
+      "distance": "offscreen",
+      "duration": 0.5,
+      "easing": "ease-out-back",
+      "rotation": -6
+    },
+    "exit": {
+      "to": "top",
+      "distance": "offscreen",
+      "duration": 0.45,
+      "easing": "ease-in-cubic"
+    }
+  },
+  "foreground-images": [
+    {
+      "id": "scrim",
+      "file-path": "../../demo-assets/ads/scrim-dual.png",
+      "fit": "cover",
+      "ignore-safe-zone": true,
+      "space": "canvas"
+    },
+    {
+      "id": "logo",
+      "file-path": "../../demo-assets/ads/logo-wide.png",
+      "width": "42%",
+      "anchor": "top-left",
+      "space": "safe",
+      "start": 0.2,
+      "enter": {
+        "effect": "wipe",
+        "from": "left",
+        "duration": 0.55,
+        "easing": "ease-out-cubic"
+      },
+      "sfx": "whoosh"
+    }
+  ],
+  "foreground-text": [
+    {
+      "id": "hook",
+      "file-path": "../../demo-assets/text/ads/reels-hook.txt",
+      "anchor": "top",
+      "space": "safe",
+      "y": "9%",
+      "max-width": "100%",
+      "size": "5.8%",
+      "color": "#FFFFFF",
+      "align": "center",
+      "stroke": {
+        "width": "0.07em",
+        "color": "#162550"
+      },
+      "start": 0,
+      "end": 2.6,
+      "enter": {
+        "effect": "none"
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.3
+      },
+      "sfx": "pop"
+    },
+    {
+      "id": "features",
+      "file-path": "../../demo-assets/text/ads/reels-features.txt",
+      "anchor": "top",
+      "space": "safe",
+      "y": "58%",
+      "max-width": "100%",
+      "size": "3.3%",
+      "color": "#FFFFFF",
+      "bullet": "check",
+      "align": "left",
+      "start": 6.5,
+      "end": 12.0,
+      "each-line": {
+        "stagger": 0.5,
+        "gap": "2%",
+        "sfx": "tick"
+      },
+      "enter": {
+        "effect": "slide",
+        "from": "left",
+        "distance": "8%",
+        "duration": 0.35
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.3
+      }
+    },
+    {
+      "id": "cta",
+      "file-path": "../../demo-assets/text/ads/cta-shop-now.txt",
+      "anchor": "bottom",
+      "space": "safe",
+      "y": "64%",
+      "max-width": "100%",
+      "size": "5.2%",
+      "color": "#162550",
+      "start": 12.0,
+      "box": {
+        "enabled": true,
+        "color": "#F4BD68",
+        "radius": "0.6em",
+        "padding-x": "0.9em",
+        "padding-y": "0.35em"
+      },
+      "shadow": {
+        "enabled": false
+      },
+      "enter": {
+        "effect": "pop",
+        "duration": 0.4
+      },
+      "pulse": {
+        "amplitude": 0.06,
+        "period": 0.9,
+        "delay": 0.5
+      },
+      "sfx": "pop"
+    },
+    {
+      "id": "shop-link",
+      "file-path": "../../demo-assets/text/ads/shop-link.txt",
+      "anchor": "bottom",
+      "space": "safe",
+      "below": "cta",
+      "gap": "2%",
+      "size": "4.4%",
+      "color": "#FFFFFF",
+      "start": 12.3,
+      "enter": {
+        "effect": "slide",
+        "from": "bottom",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "note",
+      "file-path": "../../demo-assets/text/ads/reels-note.txt",
+      "anchor": "bottom",
+      "space": "safe",
+      "below": "shop-link",
+      "gap": "1.5%",
+      "size": "3.6%",
+      "color": "#A9D5F0",
+      "start": 12.6,
+      "enter": {
+        "effect": "fade",
+        "duration": 0.4
+      }
+    }
+  ]
+}
