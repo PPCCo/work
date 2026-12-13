@@ -36,7 +36,13 @@ python etsy_clip.py -t templates/ads/pinterest.json -o out1/pinterest.mp4
 python etsy_clip.py -t templates/ads/youtube-shorts.json -o out1/youtube-shorts.mp4
 python etsy_clip.py -t templates/ads/facebook.json -o out1/facebook.mp4
 
-python etsy_clip.py -t templates/ads/tiktok.json --preview auto --guides   # contact sheet with UI zones shaded
+# contact sheet with UI zones shaded
+python etsy_clip.py -t templates/ads/tiktok.json --preview auto --guides
+python etsy_clip.py -t templates/ads/instagram-reels.json --preview auto --guides
+python etsy_clip.py -t templates/ads/pinterest.json --preview auto --guides
+python etsy_clip.py -t templates/ads/youtube-shorts.json --preview auto --guides
+python etsy_clip.py -t templates/ads/facebook.json --preview auto --guides
+
 python etsy_clip.py -t templates/ads/tiktok.json --audio-only -o track.m4a
 python etsy_clip.py -t templates/ads/tiktok.json --audio my-licensed-track.mp3
 ```

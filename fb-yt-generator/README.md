@@ -27,11 +27,11 @@ python tools/make_demo_assets.py        # placeholder assets (already included)
 python etsy_clip.py -t templates/carousel-xmas.json -o out2/carousel-xmas.mp4
 python etsy_clip.py -t templates/carousel.json -o out2/carousel.mp4
 python etsy_clip.py -t templates/ease-in.json -o out2/ease-in.mp4
-python etsy_clip.py -t templates/fade-in.json -o out2/fade-in.mp4
 python etsy_clip.py -t templates/reference.json -o out2/reference.mp4
 python etsy_clip.py -t templates/slow.json -o out2/slow.mp4
 python etsy_clip.py -t templates/top-to-bottom.json -o out2/top-to-bottom.mp4
 python etsy_clip.py -t templates/transform-scale.json -o out2/transform-scale.mp4
+python etsy_clip.py -t templates/fade-in.json -o out2/fade-in.mp4
 
 python etsy_clip.py -t templates/slow.json -b my-bg.jpg -p my-products/ -o out/listing.mp4
 python etsy_clip.py -t templates/slow.json -p products.txt           # .txt list, one path per line
