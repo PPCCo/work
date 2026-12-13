@@ -70,3 +70,24 @@ New / changed
 - assets/text/ads/            new ad copy (hooks, categories, offer lines, CTAs) - edit the .txt files to change wording
 - tools/make_promo_assets.py  regenerates assets/promo (change the SALE dict at the top for another discount)
 - etsy_clip.py + etsy-clip.schema.json   new optional background.particles (falling snow / glitter). Off by default, so Etsy templates are unaffected.
+
+## Fixes and Changes
+
+- **Hook text and overlaps:** Each hook is a two-line stack in the same font family, in white and gold. Nothing sits on top of anything else any more.
+- **Visual polish:** All five templates have falling snow, twinkling sparkles, subtle motion on the background and products, and a pulsing SHOP NOW button.
+
+**Promo copy in every video**
+- **Sale badge:** A "CHRISTMAS SALE 50% OFF" starburst sticker pops in at the start.
+- **Closing offer:** "LIMITED-TIME CHRISTMAS SALE / 50% OFF / EVERYTHING" appears at the end.
+- **"Make your Christmas…":** Each platform has its own version: magical, sparkle, stress-free, merry & bright. Pinterest uses "magical" and adds a "Save this for later" hook.
+- **Categories:** Chips call out classroom activities, crafts, party planner and games, gift exchange, table styling, pet sitter and travel, and Crosswords and Sudoku.
+- **Hooks:** TikTok opens with "POV: Christmas is sorted" and Shorts with "Still planning Christmas?". Facebook uses "Skip the store. Print Christmas today.", and Pinterest and Reels have their own openers.
+- **Extras:** There are sale ribbons, an "Instant download" seal and a "Link in bio" note.
+
+Each platform has its own colour scheme and product motion: TikTok has a purple collage that slams in, Reels a carousel on green, Shorts a scrolling row on blue, Facebook a fan on red, and Pinterest one cover at a time on cream.
+
+**Things to know**
+- **Script change:** I added an optional snow and glitter setting to `etsy_clip.py` and its schema. It is off unless a template turns it on, so your Etsy templates are unchanged.
+- **Product images:** You only have five product images. Crosswords, Sudoku, classroom and gift exchange appear as text chips, not product shots. Drop more images into `assets/products` and the layouts will adapt.
+- **Urgency wording:** The urgency copy says "limited-time" and I didn't invent an end date. Add your real sale end date to the offer text files if you have one.
+- **Changing the discount:** Edit the `SALE` setting at the top of `tools/make_promo_assets.py` and rerun it. All the copy lives in `assets/text/ads/*.txt`.
