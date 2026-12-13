@@ -678,6 +678,83 @@ class Background:
         return im
 
 
+# ───────────────────────────────── particles ─────────────────────────────────
+
+
+class Particles:
+    """Optional falling snow / floating glitter drawn over the background (cfg: background.particles).
+
+    One object or a list of objects, each:
+      type "snow" (falls, sways) | "glitter" (floats up, twinkles) | "dust" (drifts slowly)
+      count, size [min, max] radius px @1080 wide, speed [min, max] px/s, sway px, wind px/s, color,
+      opacity [min, max], soft 0-1 (edge softness), twinkle 0-1, seed, layer "back" (behind products) | "front".
+    Every particle is a function of time only, so previews and renders match frame for frame.
+    """
+
+    def __init__(self, spec, W: int, H: int):
+        self.W, self.H = W, H
+        specs = [] if not spec else (spec if isinstance(spec, list) else [spec])
+        self.items = {"back": [], "front": []}
+        k = W / 1080.0
+        for si, sp in enumerate(specs):
+            sp = deep_merge({"type": "snow", "count": 60, "size": [2.0, 6.0], "speed": None, "sway": None,
+                             "wind": None, "color": "#FFFFFF", "opacity": [0.35, 0.9], "soft": 0.5,
+                             "twinkle": 0.0, "seed": 5 + si, "layer": "back"}, sp)
+            typ = sp["type"]
+            if typ not in ("snow", "glitter", "dust"):
+                raise ConfigError(f"background.particles.type must be snow, glitter or dust (got {typ!r})")
+            if sp["layer"] not in ("back", "front"):
+                raise ConfigError("background.particles.layer must be back or front")
+            speed = sp["speed"] or ({"snow": [60, 170], "glitter": [-40, -12], "dust": [6, 22]}[typ])
+            sway = float(sp["sway"] if sp["sway"] is not None else {"snow": 26, "glitter": 14, "dust": 30}[typ])
+            wind = float(sp["wind"] if sp["wind"] is not None else {"snow": -22, "glitter": 0, "dust": 8}[typ])
+            col = color(sp["color"])
+            rng = random.Random(int(sp["seed"]))
+            for _ in range(int(sp["count"])):
+                r = rng.uniform(*sp["size"]) * k
+                op = rng.uniform(*sp["opacity"])
+                spr = self._sprite(r, col, op, float(sp["soft"]), glint=(typ == "glitter"))
+                self.items[sp["layer"]].append(dict(
+                    spr=spr, r=r, x0=rng.uniform(0, W), y0=rng.uniform(0, H),
+                    v=rng.uniform(*speed) * k * (0.6 + 0.8 * (r / max(1e-6, sp["size"][1] * k))) if typ == "snow"
+                    else rng.uniform(*speed) * k,
+                    sway=sway * k * rng.uniform(0.4, 1.0), f=rng.uniform(0.35, 1.1), ph=rng.uniform(0, 6.283),
+                    wind=wind * k, tw=float(sp["twinkle"]), twf=rng.uniform(0.8, 2.2)))
+
+    @staticmethod
+    def _sprite(r, col, op, soft, glint=False):
+        D = max(3, int(math.ceil(r * 2)) + 2)
+        im = Image.new("RGBA", (D, D), col[:3] + (0,))
+        px = im.load()
+        c = (D - 1) / 2.0
+        for y in range(D):
+            for x in range(D):
+                dx, dy = (x - c) / max(r, 0.5), (y - c) / max(r, 0.5)
+                d = math.hypot(dx, dy)
+                if glint:  # little 4-point star
+                    a = max(0.0, 1 - min(abs(dx), abs(dy)) * 4.5) * max(0.0, 1 - d * 0.9)
+                    a = max(a, max(0.0, 1 - d * 1.6))
+                else:
+                    edge = 1.0 - soft * 0.95
+                    a = 1.0 if d <= edge else max(0.0, 1 - (d - edge) / max(1e-6, 1 - edge))
+                    a = a * a * (3 - 2 * a)
+                if a > 0:
+                    px[x, y] = col[:3] + (int(255 * a * op * (col[3] / 255)),)
+        return im
+
+    def draw(self, canvas: Image.Image, t: float, layer: str = "back") -> None:
+        W, H = self.W, self.H
+        for p in self.items[layer]:
+            r = p["r"]
+            y = (p["y0"] + p["v"] * t + r) % (H + 4 * r + 8) - 2 * r - 4
+            x = (p["x0"] + p["wind"] * t + p["sway"] * math.sin(2 * math.pi * p["f"] * t + p["ph"])) % (W + 4 * r) - 2 * r
+            op = 1.0
+            if p["tw"]:
+                op = 1 - p["tw"] * (0.5 + 0.5 * math.sin(2 * math.pi * p["twf"] * t + p["ph"]))
+            spr = p["spr"]
+            blit(canvas, spr, int(round(x - spr.width / 2)), int(round(y - spr.height / 2)), op)
+
+
 # ────────────────────────────────── products ─────────────────────────────────
 
 
@@ -1539,6 +1616,7 @@ class Clip:
         bg_path = background if background is not None else cfg["inputs"].get("background")
         bg_path = self.resolve(bg_path, from_template=background is None) if bg_path else None
         self.bg = Background(cfg["background"], bg_path, W, H, self.T)
+        self.particles = Particles(cfg["background"].get("particles"), W, H)
 
         prod_spec = products if products is not None else cfg["inputs"].get("products")
         paths = self.product_paths(prod_spec, from_template=products is None)
@@ -1672,8 +1750,10 @@ class Clip:
     # ---- frames -------------------------------------------------------------
     def frame(self, t: float, guides: bool = False) -> Image.Image:
         canvas = self.bg.frame(t)
+        self.particles.draw(canvas, t, "back")
         for p, st in self.choreo.states(t):
             p.draw(canvas, st)
+        self.particles.draw(canvas, t, "front")
         for layer in self.layers:
             if isinstance(layer, Image.Image):
                 canvas.alpha_composite(layer)

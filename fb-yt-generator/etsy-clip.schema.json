@@ -557,6 +557,233 @@
               "description": "Zoom/pan to the end values at the midpoint and back again, so a looping video has no jump."
             }
           }
+        },
+        "particles": {
+          "description": "Optional animated snow / glitter over the background. One object or a list of layers.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "patternProperties": {
+                "^[_$]": {}
+              },
+              "description": "One falling-snow / glitter / dust layer.",
+              "properties": {
+                "type": {
+                  "enum": [
+                    "snow",
+                    "glitter",
+                    "dust"
+                  ],
+                  "default": "snow",
+                  "description": "snow falls and sways; glitter floats up as twinkling stars; dust drifts slowly."
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 400,
+                  "default": 60
+                },
+                "size": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.5
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "default": [
+                    2,
+                    6
+                  ],
+                  "description": "[min,max] particle radius in px at 1080 wide."
+                },
+                "speed": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "[min,max] px/s at 1080 wide (positive = down)."
+                },
+                "sway": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Side-to-side wobble in px."
+                },
+                "wind": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Constant horizontal drift in px/s (negative = left)."
+                },
+                "color": {
+                  "$ref": "#/$defs/color",
+                  "default": "#FFFFFF"
+                },
+                "opacity": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "default": [
+                    0.35,
+                    0.9
+                  ]
+                },
+                "soft": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "default": 0.5,
+                  "description": "0 = crisp discs, 1 = very soft bokeh."
+                },
+                "twinkle": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "default": 0
+                },
+                "seed": {
+                  "type": "integer",
+                  "default": 5
+                },
+                "layer": {
+                  "enum": [
+                    "back",
+                    "front"
+                  ],
+                  "default": "back",
+                  "description": "back = behind the products; front = over them (still under logos and text)."
+                }
+              }
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "patternProperties": {
+                  "^[_$]": {}
+                },
+                "description": "One falling-snow / glitter / dust layer.",
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "snow",
+                      "glitter",
+                      "dust"
+                    ],
+                    "default": "snow",
+                    "description": "snow falls and sways; glitter floats up as twinkling stars; dust drifts slowly."
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 400,
+                    "default": 60
+                  },
+                  "size": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0.5
+                    },
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "default": [
+                      2,
+                      6
+                    ],
+                    "description": "[min,max] particle radius in px at 1080 wide."
+                  },
+                  "speed": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "description": "[min,max] px/s at 1080 wide (positive = down)."
+                  },
+                  "sway": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Side-to-side wobble in px."
+                  },
+                  "wind": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Constant horizontal drift in px/s (negative = left)."
+                  },
+                  "color": {
+                    "$ref": "#/$defs/color",
+                    "default": "#FFFFFF"
+                  },
+                  "opacity": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "default": [
+                      0.35,
+                      0.9
+                    ]
+                  },
+                  "soft": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "default": 0.5,
+                    "description": "0 = crisp discs, 1 = very soft bokeh."
+                  },
+                  "twinkle": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "default": 0
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "default": 5
+                  },
+                  "layer": {
+                    "enum": [
+                      "back",
+                      "front"
+                    ],
+                    "default": "back",
+                    "description": "back = behind the products; front = over them (still under logos and text)."
+                  }
+                }
+              }
+            }
+          ]
         }
       }
     },
