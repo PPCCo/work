@@ -1,16 +1,16 @@
 {
   "$schema": "../../etsy-clip.schema.json",
   "name": "ad-instagram-reels",
-  "description": "Instagram Reels ad, 15 s. Lifestyle pace: hook, product fan, 4-line feature checklist, CTA \"Link in bio\". Warm 108 bpm track. Keeps clear of the tall Reels UI zone.",
+  "description": "Instagram Reels ad, 15 s — 'Emerald & gold'. 0-3.3 s HOOK: 'Make your Christmas sparkle' + hero product carousel + 50% OFF sticker. 3.5-10.6 s 'Everything for a beautiful Christmas' with category chips. 10.8-15 s CTA: 50% OFF EVERYTHING + SHOP NOW. Emerald night scene with a glowing cabin, warm gold glitter, serif-italic + script type, warm 108 bpm track.",
   "inputs": {
-    "background": "../../demo-assets/ads/bg-teal.jpg",
-    "products": "../../demo-assets/products"
+    "background": "../../assets/promo/bg-emerald.jpg",
+    "products": "../../assets/products"
   },
   "output": {
     "platform": "instagram-reels",
     "preset": "vertical-9x16",
     "duration": 15,
-    "poster-at": 1.0,
+    "poster-at": 1.2,
     "audio": {
       "enabled": true,
       "synth": {
@@ -33,68 +33,134 @@
   },
   "background": {
     "fit": "cover",
-    "vignette": 0.25
+    "vignette": 0.0,
+    "ken-burns": {
+      "zoom-from": 1.0,
+      "zoom-to": 1.045,
+      "pan-from": [
+        "50%",
+        "50%"
+      ],
+      "pan-to": [
+        "50%",
+        "47%"
+      ],
+      "easing": "ease-in-out-sine"
+    },
+    "particles": [
+      {
+        "type": "snow",
+        "count": 60,
+        "size": [
+          2,
+          7
+        ],
+        "seed": 3,
+        "color": "#FFFFFF",
+        "opacity": [
+          0.35,
+          0.9
+        ],
+        "soft": 0.45
+      },
+      {
+        "type": "snow",
+        "count": 8,
+        "size": [
+          9,
+          20
+        ],
+        "seed": 4,
+        "color": "#FFFFFF",
+        "opacity": [
+          0.1,
+          0.22
+        ],
+        "soft": 1.0,
+        "speed": [
+          90,
+          160
+        ],
+        "layer": "front"
+      },
+      {
+        "type": "glitter",
+        "count": 16,
+        "size": [
+          5,
+          11
+        ],
+        "seed": 5,
+        "color": "#FFE2A0",
+        "twinkle": 0.85,
+        "opacity": [
+          0.6,
+          1.0
+        ],
+        "layer": "front"
+      }
+    ]
   },
   "products": {
-    "choreography": "stagger",
+    "choreography": "carousel",
     "size": {
-      "max-width": "46%",
-      "max-height": "21%"
+      "max-width": 266,
+      "max-height": 336
     },
     "layout": {
-      "type": "fan",
+      "type": "center",
       "center": [
-        "46%",
-        "27%"
+        482,
+        925
       ]
     },
     "style": {
       "border": {
-        "width": "0.9%",
+        "width": "0.55%",
         "color": "#FFFFFF"
       },
-      "corner-radius": "1%",
+      "corner-radius": "0.7%",
       "shadow": {
-        "blur": "2.5%",
-        "offset-y": "1.5%",
-        "color": "#00000066"
+        "blur": "2.2%",
+        "offset-y": "1.2%",
+        "color": "#021A12AA"
       }
     },
-    "timing": {
-      "lead-in": 0.0,
-      "lead-out": 0.3,
-      "stagger": 0.35,
-      "exit-order": "together"
+    "carousel": {
+      "path": "ellipse",
+      "mode": "step",
+      "direction": "ccw",
+      "revolutions": 2,
+      "move-ratio": 0.4,
+      "easing": "ease-in-out-cubic",
+      "center": [
+        482,
+        925
+      ],
+      "radius-x": 300,
+      "radius-y": 70,
+      "front-scale": 1.0,
+      "back-scale": 0.6,
+      "back-opacity": 0.9
     },
-    "enter": {
-      "from": "bottom",
-      "distance": "offscreen",
-      "duration": 0.5,
-      "easing": "ease-out-back",
-      "rotation": -6
-    },
-    "exit": {
-      "to": "top",
-      "distance": "offscreen",
-      "duration": 0.45,
-      "easing": "ease-in-cubic"
+    "hold": {
+      "float": {
+        "amplitude": "0.25%",
+        "period": 3.6
+      }
     }
   },
   "foreground-images": [
     {
-      "id": "scrim",
-      "file-path": "../../demo-assets/ads/scrim-dual.png",
-      "fit": "cover",
-      "ignore-safe-zone": true,
-      "space": "canvas"
-    },
-    {
       "id": "logo",
-      "file-path": "../../demo-assets/ads/logo-wide.png",
-      "width": "42%",
+      "file-path": "../../assets/promo/logo-light.png",
       "anchor": "top-left",
       "space": "safe",
+      "margin": 0,
       "start": 0.2,
+      "width": 430,
+      "x": -14,
+      "y": -22,
       "enter": {
         "effect": "wipe",
         "from": "left",
@@ -102,124 +168,833 @@
         "easing": "ease-out-cubic"
       },
       "sfx": "whoosh"
+    },
+    {
+      "id": "badge",
+      "file-path": "../../assets/promo/badge-sale-gold.png",
+      "anchor": "center",
+      "space": "canvas",
+      "margin": 0,
+      "start": 0.6,
+      "width": 270,
+      "x": 815,
+      "y": 790,
+      "end": 10.7,
+      "enter": {
+        "effect": "pop",
+        "duration": 0.5,
+        "easing": "ease-out-back",
+        "scale": 0.4
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.3
+      },
+      "pulse": {
+        "amplitude": 0.05,
+        "period": 1.1,
+        "delay": 0.2
+      },
+      "rotation": -9,
+      "sfx": "pop",
+      "shadow": {
+        "enabled": true,
+        "color": "#00000088",
+        "blur": 18,
+        "offset-y": 10
+      },
+      "ignore-safe-zone": true
+    },
+    {
+      "id": "sp1",
+      "file-path": "../../assets/promo/sparkle-gold.png",
+      "anchor": "center",
+      "space": "canvas",
+      "margin": 0,
+      "start": 0.9,
+      "width": 60,
+      "x": 140,
+      "y": 760,
+      "enter": {
+        "effect": "fade",
+        "duration": 0.2
+      },
+      "pulse": {
+        "amplitude": 0.7,
+        "period": 1.7,
+        "delay": 0
+      },
+      "ignore-safe-zone": true
+    },
+    {
+      "id": "sp2",
+      "file-path": "../../assets/promo/sparkle.png",
+      "anchor": "center",
+      "space": "canvas",
+      "margin": 0,
+      "start": 1.3,
+      "width": 56,
+      "x": 870,
+      "y": 1030,
+      "enter": {
+        "effect": "fade",
+        "duration": 0.2
+      },
+      "pulse": {
+        "amplitude": 0.7,
+        "period": 2.0,
+        "delay": 0
+      },
+      "ignore-safe-zone": true
+    },
+    {
+      "id": "sp3",
+      "file-path": "../../assets/promo/sparkle-gold.png",
+      "anchor": "center",
+      "space": "canvas",
+      "margin": 0,
+      "start": 1.8,
+      "width": 44,
+      "x": 330,
+      "y": 700,
+      "enter": {
+        "effect": "fade",
+        "duration": 0.2
+      },
+      "pulse": {
+        "amplitude": 0.7,
+        "period": 1.5,
+        "delay": 0
+      },
+      "ignore-safe-zone": true
+    },
+    {
+      "id": "sp4",
+      "file-path": "../../assets/promo/sparkle.png",
+      "anchor": "center",
+      "space": "canvas",
+      "margin": 0,
+      "start": 2.4,
+      "width": 40,
+      "x": 700,
+      "y": 1040,
+      "enter": {
+        "effect": "fade",
+        "duration": 0.2
+      },
+      "pulse": {
+        "amplitude": 0.7,
+        "period": 1.9,
+        "delay": 0
+      },
+      "ignore-safe-zone": true
+    },
+    {
+      "id": "cta-glow",
+      "file-path": "../../assets/promo/glow-gold.png",
+      "anchor": "center",
+      "space": "canvas",
+      "margin": 0,
+      "start": 10.8,
+      "width": 820,
+      "x": 482.5,
+      "y": 1154,
+      "enter": {
+        "effect": "fade",
+        "duration": 0.5
+      },
+      "pulse": {
+        "amplitude": 0.07,
+        "period": 0.9,
+        "delay": 0.4
+      },
+      "opacity": 0.5,
+      "ignore-safe-zone": true
     }
   ],
   "foreground-text": [
     {
-      "id": "hook",
-      "file-path": "../../demo-assets/text/ads/reels-hook.txt",
+      "id": "hook-0",
+      "file-path": "../../assets/text/ads/reels-kicker.txt",
       "anchor": "top",
       "space": "safe",
-      "y": "9%",
-      "max-width": "100%",
-      "size": "5.8%",
-      "color": "#FFFFFF",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 38,
+      "color": "#FFC857",
       "align": "center",
-      "stroke": {
-        "width": "0.07em",
-        "color": "#162550"
-      },
       "start": 0,
-      "end": 2.6,
+      "y": 132,
+      "end": 3.3,
+      "max-width": "100%",
       "enter": {
-        "effect": "none"
-      },
-      "exit": {
         "effect": "fade",
         "duration": 0.3
       },
-      "sfx": "pop"
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      }
     },
     {
-      "id": "features",
-      "file-path": "../../demo-assets/text/ads/reels-features.txt",
+      "id": "hook-1",
+      "file-path": "../../assets/text/ads/make-1.txt",
       "anchor": "top",
       "space": "safe",
-      "y": "58%",
-      "max-width": "100%",
-      "size": "3.3%",
+      "margin": 0,
+      "font": "../../assets/fonts/PlayfairDisplay-Italic[wght].ttf",
+      "size": 66,
       "color": "#FFFFFF",
-      "bullet": "check",
-      "align": "left",
-      "start": 6.5,
-      "end": 12.0,
-      "each-line": {
-        "stagger": 0.5,
-        "gap": "2%",
-        "sfx": "tick"
-      },
+      "align": "center",
+      "start": 0,
+      "end": 3.3,
+      "max-width": "100%",
       "enter": {
         "effect": "slide",
-        "from": "left",
-        "distance": "8%",
+        "from": "top",
+        "distance": "3%",
+        "duration": 0.45
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      },
+      "below": "hook-0",
+      "gap": 0
+    },
+    {
+      "id": "hook-2",
+      "file-path": "../../assets/text/ads/make-sparkle.txt",
+      "anchor": "top",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Pacifico-Regular.ttf",
+      "size": 118,
+      "color": "#FFC857",
+      "align": "center",
+      "start": 0.2,
+      "end": 3.3,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.5,
+        "easing": "ease-out-back",
+        "scale": 0.4
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      },
+      "sfx": "pop",
+      "below": "hook-1",
+      "gap": -24
+    },
+    {
+      "id": "p2-1",
+      "file-path": "../../assets/text/ads/reels-hook.txt",
+      "anchor": "top",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/PlayfairDisplay-Italic[wght].ttf",
+      "size": 64,
+      "color": "#FFF4DE",
+      "align": "center",
+      "start": 3.5,
+      "y": 160,
+      "end": 10.6,
+      "max-width": "100%",
+      "enter": {
+        "effect": "slide",
+        "from": "top",
+        "distance": "3%",
+        "duration": 0.4
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      }
+    },
+    {
+      "id": "p2-2",
+      "file-path": "../../assets/text/ads/reels-hook-2.txt",
+      "anchor": "top",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/PlayfairDisplay-Italic[wght].ttf",
+      "size": 92,
+      "color": "#FFC857",
+      "align": "center",
+      "start": 3.7,
+      "end": 10.6,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.45,
+        "easing": "ease-out-back",
+        "scale": 0.4
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      },
+      "sfx": "pop",
+      "below": "p2-1",
+      "gap": -4
+    },
+    {
+      "id": "chip-1",
+      "file-path": "../../assets/text/ads/cat-classroom.txt",
+      "anchor": "center",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 52,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 3.7,
+      "y": 890,
+      "end": 4.5600000000000005,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.22,
+        "easing": "ease-out-back",
+        "scale": 0.7
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.12
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.6em",
+        "padding-x": "0.75em",
+        "padding-y": "0.18em",
+        "color": "#FFFFFF"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000055",
+        "blur": 8,
+        "offset-y": 5
+      },
+      "sfx": "tick",
+      "bullet": {
+        "shape": "star",
+        "color": "#FFC857",
+        "gap": "0.35em",
+        "scale": 0.8
+      }
+    },
+    {
+      "id": "chip-2",
+      "file-path": "../../assets/text/ads/cat-crafts.txt",
+      "anchor": "center",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 52,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 4.5600000000000005,
+      "y": 890,
+      "end": 5.42,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.22,
+        "easing": "ease-out-back",
+        "scale": 0.7
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.12
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.6em",
+        "padding-x": "0.75em",
+        "padding-y": "0.18em",
+        "color": "#FFFFFF"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000055",
+        "blur": 8,
+        "offset-y": 5
+      },
+      "sfx": "tick",
+      "bullet": {
+        "shape": "star",
+        "color": "#FFC857",
+        "gap": "0.35em",
+        "scale": 0.8
+      }
+    },
+    {
+      "id": "chip-3",
+      "file-path": "../../assets/text/ads/cat-party.txt",
+      "anchor": "center",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 52,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 5.42,
+      "y": 890,
+      "end": 6.28,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.22,
+        "easing": "ease-out-back",
+        "scale": 0.7
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.12
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.6em",
+        "padding-x": "0.75em",
+        "padding-y": "0.18em",
+        "color": "#FFFFFF"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000055",
+        "blur": 8,
+        "offset-y": 5
+      },
+      "sfx": "tick",
+      "bullet": {
+        "shape": "star",
+        "color": "#FFC857",
+        "gap": "0.35em",
+        "scale": 0.8
+      }
+    },
+    {
+      "id": "chip-4",
+      "file-path": "../../assets/text/ads/cat-gift-exchange.txt",
+      "anchor": "center",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 52,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 6.28,
+      "y": 890,
+      "end": 7.140000000000001,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.22,
+        "easing": "ease-out-back",
+        "scale": 0.7
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.12
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.6em",
+        "padding-x": "0.75em",
+        "padding-y": "0.18em",
+        "color": "#FFFFFF"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000055",
+        "blur": 8,
+        "offset-y": 5
+      },
+      "sfx": "tick",
+      "bullet": {
+        "shape": "star",
+        "color": "#FFC857",
+        "gap": "0.35em",
+        "scale": 0.8
+      }
+    },
+    {
+      "id": "chip-5",
+      "file-path": "../../assets/text/ads/cat-table.txt",
+      "anchor": "center",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 52,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 7.140000000000001,
+      "y": 890,
+      "end": 8.0,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.22,
+        "easing": "ease-out-back",
+        "scale": 0.7
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.12
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.6em",
+        "padding-x": "0.75em",
+        "padding-y": "0.18em",
+        "color": "#FFFFFF"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000055",
+        "blur": 8,
+        "offset-y": 5
+      },
+      "sfx": "tick",
+      "bullet": {
+        "shape": "star",
+        "color": "#FFC857",
+        "gap": "0.35em",
+        "scale": 0.8
+      }
+    },
+    {
+      "id": "chip-6",
+      "file-path": "../../assets/text/ads/cat-pet-travel.txt",
+      "anchor": "center",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 52,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 8.0,
+      "y": 890,
+      "end": 8.86,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.22,
+        "easing": "ease-out-back",
+        "scale": 0.7
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.12
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.6em",
+        "padding-x": "0.75em",
+        "padding-y": "0.18em",
+        "color": "#FFFFFF"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000055",
+        "blur": 8,
+        "offset-y": 5
+      },
+      "sfx": "tick",
+      "bullet": {
+        "shape": "star",
+        "color": "#FFC857",
+        "gap": "0.35em",
+        "scale": 0.8
+      }
+    },
+    {
+      "id": "chip-7",
+      "file-path": "../../assets/text/ads/cat-puzzles.txt",
+      "anchor": "center",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 52,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 8.86,
+      "y": 890,
+      "end": 9.719999999999999,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.22,
+        "easing": "ease-out-back",
+        "scale": 0.7
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.12
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.6em",
+        "padding-x": "0.75em",
+        "padding-y": "0.18em",
+        "color": "#FFFFFF"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000055",
+        "blur": 8,
+        "offset-y": 5
+      },
+      "sfx": "tick",
+      "bullet": {
+        "shape": "star",
+        "color": "#FFC857",
+        "gap": "0.35em",
+        "scale": 0.8
+      }
+    },
+    {
+      "id": "chip-8",
+      "file-path": "../../assets/text/ads/cat-printables.txt",
+      "anchor": "center",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 52,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 9.719999999999999,
+      "y": 890,
+      "end": 10.6,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.22,
+        "easing": "ease-out-back",
+        "scale": 0.7
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.12
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.6em",
+        "padding-x": "0.75em",
+        "padding-y": "0.18em",
+        "color": "#FFFFFF"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000055",
+        "blur": 8,
+        "offset-y": 5
+      },
+      "sfx": "tick",
+      "bullet": {
+        "shape": "star",
+        "color": "#FFC857",
+        "gap": "0.35em",
+        "scale": 0.8
+      }
+    },
+    {
+      "id": "offer-kicker",
+      "file-path": "../../assets/text/ads/offer-kicker.txt",
+      "anchor": "top",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 38,
+      "color": "#FFC857",
+      "align": "center",
+      "start": 10.8,
+      "y": 132,
+      "max-width": "100%",
+      "enter": {
+        "effect": "fade",
+        "duration": 0.3
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      }
+    },
+    {
+      "id": "offer-1",
+      "file-path": "../../assets/text/ads/offer-big.txt",
+      "anchor": "top",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Black.ttf",
+      "size": 140,
+      "color": "#FFFFFF",
+      "align": "center",
+      "start": 10.850000000000001,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.45,
+        "easing": "ease-out-back",
+        "scale": 0.4
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      },
+      "sfx": "pop",
+      "below": "offer-kicker",
+      "gap": -4
+    },
+    {
+      "id": "offer-2",
+      "file-path": "../../assets/text/ads/offer-big-2.txt",
+      "anchor": "top",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Black.ttf",
+      "size": 78,
+      "color": "#FFC857",
+      "align": "center",
+      "start": 11.0,
+      "max-width": "100%",
+      "enter": {
+        "effect": "slide",
+        "from": "bottom",
+        "distance": "3%",
         "duration": 0.35
       },
       "exit": {
         "effect": "fade",
-        "duration": 0.3
-      }
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      },
+      "below": "offer-1",
+      "gap": -37
     },
     {
       "id": "cta",
-      "file-path": "../../demo-assets/text/ads/cta-shop-now.txt",
-      "anchor": "bottom",
+      "file-path": "../../assets/text/ads/cta-shop-now.txt",
+      "anchor": "top",
       "space": "safe",
-      "y": "64%",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Black.ttf",
+      "size": 54,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 10.8,
+      "y": 834,
       "max-width": "100%",
-      "size": "5.2%",
-      "color": "#162550",
-      "start": 12.0,
-      "box": {
-        "enabled": true,
-        "color": "#F4BD68",
-        "radius": "0.6em",
-        "padding-x": "0.9em",
-        "padding-y": "0.35em"
-      },
-      "shadow": {
-        "enabled": false
-      },
       "enter": {
         "effect": "pop",
-        "duration": 0.4
+        "duration": 0.4,
+        "easing": "ease-out-back",
+        "scale": 0.4
       },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.55em",
+        "padding-x": "0.9em",
+        "padding-y": "0.16em",
+        "color": "#FFC857"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000066",
+        "blur": 10,
+        "offset-y": 6
+      },
+      "sfx": "pop",
       "pulse": {
         "amplitude": 0.06,
         "period": 0.9,
-        "delay": 0.5
-      },
-      "sfx": "pop"
+        "delay": 0.45
+      }
     },
     {
       "id": "shop-link",
-      "file-path": "../../demo-assets/text/ads/shop-link.txt",
-      "anchor": "bottom",
+      "file-path": "../../assets/text/ads/shop-link.txt",
+      "anchor": "top",
       "space": "safe",
-      "below": "cta",
-      "gap": "2%",
-      "size": "4.4%",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-SemiBold.ttf",
+      "size": 36,
       "color": "#FFFFFF",
-      "start": 12.3,
+      "align": "center",
+      "start": 11.100000000000001,
+      "max-width": "100%",
       "enter": {
         "effect": "slide",
         "from": "bottom",
-        "duration": 0.4
-      }
-    },
-    {
-      "id": "note",
-      "file-path": "../../demo-assets/text/ads/reels-note.txt",
-      "anchor": "bottom",
-      "space": "safe",
-      "below": "shop-link",
-      "gap": "1.5%",
-      "size": "3.6%",
-      "color": "#A9D5F0",
-      "start": 12.6,
-      "enter": {
+        "distance": "3%",
+        "duration": 0.35
+      },
+      "exit": {
         "effect": "fade",
-        "duration": 0.4
-      }
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      },
+      "below": "cta",
+      "gap": 8
     }
   ]
 }

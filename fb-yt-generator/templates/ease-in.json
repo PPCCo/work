@@ -4,8 +4,8 @@
   "_comment": "'Ease in' means two opposite things: in CSS it is a slow START (accelerating), in traditional animation 'slow in' is a slow ARRIVAL. Pros use both: arrivals decelerate (ease-out-*), departures accelerate (ease-in-*). This template does exactly that so the motion feels natural; swap enter.easing to 'ease-in-cubic' to see why CSS ease-in on an entrance looks like a crash.",
   "description": "Cards swing up from below the frame and settle softly into a fan (slow-in), hold, then accelerate away to the right (CSS ease-in).",
   "inputs": {
-    "background": "../demo-assets/bg/background-xmas.jpg",
-    "products": "../demo-assets/products"
+    "background": "../assets/bg/background-xmas.jpg",
+    "products": "../assets/products"
   },
   "output": { "preset": "etsy-square", "duration": 8, "poster-at": 4.0 },
   "background": { "fit": "cover", "vignette": 0.2 },
@@ -24,10 +24,10 @@
     "exit": { "to": "right", "distance": "offscreen", "duration": 0.7, "easing": "ease-in-cubic", "rotation": 12 }
   },
   "foreground-images": [
-    { "id": "logo", "file-path": "../demo-assets/logo/logo.png", "width": "12%", "anchor": "top-left", "margin": "4%" },
-    { "id": "ribbon", "file-path": "../demo-assets/brand/ribbon-green.png", "width": "100%", "anchor": "bottom", "y": "103%" }
+    { "id": "logo", "file-path": "../assets/logo/logo.png", "width": "12%", "anchor": "top-left", "margin": "4%" },
+    { "id": "ribbon", "file-path": "../assets/brand/ribbon-green.png", "width": "100%", "anchor": "bottom", "y": "103%" }
   ],
   "foreground-text": [
-    { "id": "headline", "file-path": "../demo-assets/text/headline.txt", "attach-to": "ribbon", "size": "5%", "color": "#FFF6E6" }
+    { "id": "headline", "file-path": "../assets/text/headline.txt", "attach-to": "ribbon", "size": "5%", "color": "#FFF6E6" }
   ]
 }

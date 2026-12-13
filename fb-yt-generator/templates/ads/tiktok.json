@@ -1,16 +1,16 @@
 {
   "$schema": "../../etsy-clip.schema.json",
   "name": "ad-tiktok",
-  "description": "TikTok ad, 13 s. 0-2 s HOOK: bold question + product slam on beat. 2-7 s product fan builds. 7-10.5 s animated feature checklist. 10.5-13 s CTA: pulsing SHOP NOW + shop link. Punchy pulse track at 128 bpm; fast cuts, big type, sound-on.",
+  "description": "TikTok ad, 13 s — 'Midnight sparkle'. 0-2.7 s HOOK: 'POV: Christmas is sorted' + product collage slams in + 50% OFF sticker. 2.8-10.2 s 'Make your Christmas magical' while category chips fire one per beat. 10.3-13 s CTA: 50% OFF EVERYTHING + pulsing SHOP NOW. Violet night scene, gold accents, snow + glitter, punchy 128 bpm pulse track.",
   "inputs": {
-    "background": "../../demo-assets/ads/bg-indigo.jpg",
-    "products": "../../demo-assets/products"
+    "background": "../../assets/promo/bg-midnight.jpg",
+    "products": "../../assets/products"
   },
   "output": {
     "platform": "tiktok",
     "preset": "vertical-9x16",
     "duration": 13,
-    "poster-at": 1.0,
+    "poster-at": 1.2,
     "audio": {
       "enabled": true,
       "synth": {
@@ -33,68 +33,165 @@
   },
   "background": {
     "fit": "cover",
-    "vignette": 0.25
+    "vignette": 0.0,
+    "ken-burns": {
+      "zoom-from": 1.0,
+      "zoom-to": 1.045,
+      "pan-from": [
+        "50%",
+        "50%"
+      ],
+      "pan-to": [
+        "50%",
+        "47%"
+      ],
+      "easing": "ease-in-out-sine"
+    },
+    "particles": [
+      {
+        "type": "snow",
+        "count": 70,
+        "size": [
+          2,
+          7
+        ],
+        "seed": 3,
+        "color": "#FFFFFF",
+        "opacity": [
+          0.35,
+          0.9
+        ],
+        "soft": 0.45
+      },
+      {
+        "type": "snow",
+        "count": 10,
+        "size": [
+          9,
+          20
+        ],
+        "seed": 4,
+        "color": "#FFFFFF",
+        "opacity": [
+          0.1,
+          0.22
+        ],
+        "soft": 1.0,
+        "speed": [
+          90,
+          160
+        ],
+        "layer": "front"
+      },
+      {
+        "type": "glitter",
+        "count": 12,
+        "size": [
+          5,
+          11
+        ],
+        "seed": 5,
+        "color": "#FFD27A",
+        "twinkle": 0.85,
+        "opacity": [
+          0.6,
+          1.0
+        ],
+        "layer": "front"
+      }
+    ]
   },
   "products": {
     "choreography": "stagger",
     "size": {
-      "max-width": "46%",
-      "max-height": "21%"
+      "max-width": "40%",
+      "max-height": "22%"
     },
     "layout": {
-      "type": "fan",
-      "center": [
-        "46%",
-        "31%"
+      "type": "custom",
+      "slots": [
+        {
+          "x": 222,
+          "y": 872,
+          "rotation": -3,
+          "width": 236,
+          "height": 298
+        },
+        {
+          "x": 480,
+          "y": 862,
+          "rotation": 1.5,
+          "width": 236,
+          "height": 298
+        },
+        {
+          "x": 738,
+          "y": 872,
+          "rotation": 3.5,
+          "width": 236,
+          "height": 298
+        },
+        {
+          "x": 234,
+          "y": 1136,
+          "rotation": 2.5,
+          "width": 236,
+          "height": 298
+        },
+        {
+          "x": 488,
+          "y": 1142,
+          "rotation": -2.5,
+          "width": 236,
+          "height": 298
+        }
       ]
     },
     "style": {
       "border": {
-        "width": "0.9%",
+        "width": "0.55%",
         "color": "#FFFFFF"
       },
-      "corner-radius": "1%",
+      "corner-radius": "0.7%",
       "shadow": {
-        "blur": "2.5%",
-        "offset-y": "1.5%",
-        "color": "#00000066"
+        "blur": "2.2%",
+        "offset-y": "1.2%",
+        "color": "#0A0430AA"
       }
     },
     "timing": {
-      "lead-in": 0.0,
+      "lead-in": 0.05,
       "lead-out": 0.3,
-      "stagger": 0.35,
-      "exit-order": "together"
+      "stagger": 0.22,
+      "exit-order": "same"
     },
     "enter": {
       "from": "bottom",
       "distance": "offscreen",
-      "duration": 0.5,
+      "duration": 0.55,
       "easing": "ease-out-back",
-      "rotation": -6
+      "rotation": -9
     },
-    "exit": {
-      "to": "top",
-      "distance": "offscreen",
-      "duration": 0.45,
-      "easing": "ease-in-cubic"
+    "exit": null,
+    "hold": {
+      "zoom-to": 1.03,
+      "float": {
+        "amplitude": "0.35%",
+        "period": 3.4
+      }
     }
   },
   "foreground-images": [
     {
-      "id": "scrim",
-      "file-path": "../../demo-assets/ads/scrim-dual.png",
-      "fit": "cover",
-      "ignore-safe-zone": true,
-      "space": "canvas"
-    },
-    {
       "id": "logo",
-      "file-path": "../../demo-assets/ads/logo-wide.png",
-      "width": "42%",
+      "file-path": "../../assets/promo/logo-light.png",
       "anchor": "top-left",
       "space": "safe",
+      "margin": 0,
       "start": 0.2,
+      "width": 500,
+      "x": -14,
+      "y": -22,
       "enter": {
         "effect": "wipe",
         "from": "left",
@@ -102,124 +199,821 @@
         "easing": "ease-out-cubic"
       },
       "sfx": "whoosh"
+    },
+    {
+      "id": "badge",
+      "file-path": "../../assets/promo/badge-sale-gold.png",
+      "anchor": "center",
+      "space": "canvas",
+      "margin": 0,
+      "start": 0.7,
+      "width": 320,
+      "x": 742,
+      "y": 1144,
+      "enter": {
+        "effect": "pop",
+        "duration": 0.5,
+        "easing": "ease-out-back",
+        "scale": 0.4
+      },
+      "pulse": {
+        "amplitude": 0.05,
+        "period": 1.1,
+        "delay": 0.2
+      },
+      "rotation": -9,
+      "sfx": "pop",
+      "shadow": {
+        "enabled": true,
+        "color": "#00000088",
+        "blur": 18,
+        "offset-y": 10
+      },
+      "ignore-safe-zone": true
+    },
+    {
+      "id": "sp1",
+      "file-path": "../../assets/promo/sparkle-gold.png",
+      "anchor": "center",
+      "space": "canvas",
+      "margin": 0,
+      "start": 1.2,
+      "width": 70,
+      "x": 884,
+      "y": 960,
+      "enter": {
+        "effect": "fade",
+        "duration": 0.2
+      },
+      "pulse": {
+        "amplitude": 0.7,
+        "period": 1.6,
+        "delay": 0
+      },
+      "ignore-safe-zone": true
+    },
+    {
+      "id": "sp2",
+      "file-path": "../../assets/promo/sparkle.png",
+      "anchor": "center",
+      "space": "canvas",
+      "margin": 0,
+      "start": 1.6,
+      "width": 56,
+      "x": 118,
+      "y": 742,
+      "enter": {
+        "effect": "fade",
+        "duration": 0.2
+      },
+      "pulse": {
+        "amplitude": 0.7,
+        "period": 2.1,
+        "delay": 0
+      },
+      "ignore-safe-zone": true
+    },
+    {
+      "id": "sp3",
+      "file-path": "../../assets/promo/sparkle.png",
+      "anchor": "center",
+      "space": "canvas",
+      "margin": 0,
+      "start": 1.9,
+      "width": 60,
+      "x": 905,
+      "y": 1290,
+      "enter": {
+        "effect": "fade",
+        "duration": 0.2
+      },
+      "pulse": {
+        "amplitude": 0.7,
+        "period": 1.9,
+        "delay": 0
+      },
+      "ignore-safe-zone": true
+    },
+    {
+      "id": "sp4",
+      "file-path": "../../assets/promo/sparkle-gold.png",
+      "anchor": "center",
+      "space": "canvas",
+      "margin": 0,
+      "start": 2.2,
+      "width": 46,
+      "x": 600,
+      "y": 716,
+      "enter": {
+        "effect": "fade",
+        "duration": 0.2
+      },
+      "pulse": {
+        "amplitude": 0.7,
+        "period": 1.4,
+        "delay": 0
+      },
+      "ignore-safe-zone": true
+    },
+    {
+      "id": "cta-glow",
+      "file-path": "../../assets/promo/glow-gold.png",
+      "anchor": "center",
+      "space": "canvas",
+      "margin": 0,
+      "start": 10.3,
+      "width": 820,
+      "x": 480.0,
+      "y": 1356,
+      "enter": {
+        "effect": "fade",
+        "duration": 0.5
+      },
+      "pulse": {
+        "amplitude": 0.07,
+        "period": 0.9,
+        "delay": 0.4
+      },
+      "opacity": 0.5,
+      "ignore-safe-zone": true
     }
   ],
   "foreground-text": [
     {
-      "id": "hook",
-      "file-path": "../../demo-assets/text/ads/tiktok-hook.txt",
+      "id": "hook-kicker",
+      "file-path": "../../assets/text/ads/tiktok-hook-kicker.txt",
       "anchor": "top",
       "space": "safe",
-      "y": "9%",
-      "max-width": "100%",
-      "size": "7.6%",
-      "color": "#FFFFFF",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Black.ttf",
+      "size": 54,
+      "color": "#1B1250",
       "align": "center",
-      "stroke": {
-        "width": "0.07em",
-        "color": "#162550"
-      },
       "start": 0,
-      "end": 2.6,
+      "y": 165,
+      "end": 2.7,
+      "max-width": "100%",
       "enter": {
-        "effect": "none"
+        "effect": "pop",
+        "duration": 0.35,
+        "easing": "ease-out-back",
+        "scale": 0.4
       },
       "exit": {
         "effect": "fade",
-        "duration": 0.3
+        "duration": 0.25
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.5em",
+        "padding-x": "0.7em",
+        "padding-y": "0.22em",
+        "color": "#FFC857"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
       },
       "sfx": "pop"
     },
     {
-      "id": "features",
-      "file-path": "../../demo-assets/text/ads/tiktok-features.txt",
+      "id": "hook-1",
+      "file-path": "../../assets/text/ads/tiktok-hook.txt",
       "anchor": "top",
       "space": "safe",
-      "y": "56%",
-      "max-width": "100%",
-      "size": "3.3%",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Black.ttf",
+      "size": 128,
       "color": "#FFFFFF",
-      "bullet": "check",
-      "align": "left",
-      "start": 7.0,
-      "end": 10.0,
-      "each-line": {
-        "stagger": 0.5,
-        "gap": "2%",
-        "sfx": "tick"
+      "align": "center",
+      "start": 0,
+      "end": 2.7,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.4,
+        "easing": "ease-out-back",
+        "scale": 0.4
       },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      },
+      "below": "hook-kicker",
+      "gap": 2
+    },
+    {
+      "id": "hook-2",
+      "file-path": "../../assets/text/ads/tiktok-hook-2.txt",
+      "anchor": "top",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Black.ttf",
+      "size": 128,
+      "color": "#FFC857",
+      "align": "center",
+      "start": 0.15,
+      "end": 2.7,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.4,
+        "easing": "ease-out-back",
+        "scale": 0.4
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      },
+      "below": "hook-1",
+      "gap": -46
+    },
+    {
+      "id": "make-1",
+      "file-path": "../../assets/text/ads/make-1.txt",
+      "anchor": "top",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-SemiBold.ttf",
+      "size": 62,
+      "color": "#FFF4DE",
+      "align": "center",
+      "start": 2.8,
+      "y": 178,
+      "end": 10.2,
+      "max-width": "100%",
       "enter": {
         "effect": "slide",
-        "from": "left",
-        "distance": "8%",
+        "from": "top",
+        "distance": "3%",
+        "duration": 0.4
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      }
+    },
+    {
+      "id": "make-2",
+      "file-path": "../../assets/text/ads/make-magical.txt",
+      "anchor": "top",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Pacifico-Regular.ttf",
+      "size": 176,
+      "color": "#FFC857",
+      "align": "center",
+      "start": 3.0,
+      "end": 10.2,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.5,
+        "easing": "ease-out-back",
+        "scale": 0.4
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      },
+      "sfx": "pop",
+      "below": "make-1",
+      "gap": -36
+    },
+    {
+      "id": "chip-1",
+      "file-path": "../../assets/text/ads/cat-classroom.txt",
+      "anchor": "center",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 56,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 3.4,
+      "y": 1265,
+      "end": 4.3,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.22,
+        "easing": "ease-out-back",
+        "scale": 0.7
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.12
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.6em",
+        "padding-x": "0.75em",
+        "padding-y": "0.18em",
+        "color": "#FFFFFF"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000055",
+        "blur": 8,
+        "offset-y": 5
+      },
+      "sfx": "tick",
+      "bullet": {
+        "shape": "star",
+        "color": "#FFC857",
+        "gap": "0.35em",
+        "scale": 0.8
+      }
+    },
+    {
+      "id": "chip-2",
+      "file-path": "../../assets/text/ads/cat-crafts.txt",
+      "anchor": "center",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 56,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 4.3,
+      "y": 1265,
+      "end": 5.2,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.22,
+        "easing": "ease-out-back",
+        "scale": 0.7
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.12
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.6em",
+        "padding-x": "0.75em",
+        "padding-y": "0.18em",
+        "color": "#FFFFFF"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000055",
+        "blur": 8,
+        "offset-y": 5
+      },
+      "sfx": "tick",
+      "bullet": {
+        "shape": "star",
+        "color": "#FFC857",
+        "gap": "0.35em",
+        "scale": 0.8
+      }
+    },
+    {
+      "id": "chip-3",
+      "file-path": "../../assets/text/ads/cat-party.txt",
+      "anchor": "center",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 56,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 5.2,
+      "y": 1265,
+      "end": 6.1,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.22,
+        "easing": "ease-out-back",
+        "scale": 0.7
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.12
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.6em",
+        "padding-x": "0.75em",
+        "padding-y": "0.18em",
+        "color": "#FFFFFF"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000055",
+        "blur": 8,
+        "offset-y": 5
+      },
+      "sfx": "tick",
+      "bullet": {
+        "shape": "star",
+        "color": "#FFC857",
+        "gap": "0.35em",
+        "scale": 0.8
+      }
+    },
+    {
+      "id": "chip-4",
+      "file-path": "../../assets/text/ads/cat-gift-exchange.txt",
+      "anchor": "center",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 56,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 6.1,
+      "y": 1265,
+      "end": 7.0,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.22,
+        "easing": "ease-out-back",
+        "scale": 0.7
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.12
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.6em",
+        "padding-x": "0.75em",
+        "padding-y": "0.18em",
+        "color": "#FFFFFF"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000055",
+        "blur": 8,
+        "offset-y": 5
+      },
+      "sfx": "tick",
+      "bullet": {
+        "shape": "star",
+        "color": "#FFC857",
+        "gap": "0.35em",
+        "scale": 0.8
+      }
+    },
+    {
+      "id": "chip-5",
+      "file-path": "../../assets/text/ads/cat-table.txt",
+      "anchor": "center",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 56,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 7.0,
+      "y": 1265,
+      "end": 7.9,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.22,
+        "easing": "ease-out-back",
+        "scale": 0.7
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.12
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.6em",
+        "padding-x": "0.75em",
+        "padding-y": "0.18em",
+        "color": "#FFFFFF"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000055",
+        "blur": 8,
+        "offset-y": 5
+      },
+      "sfx": "tick",
+      "bullet": {
+        "shape": "star",
+        "color": "#FFC857",
+        "gap": "0.35em",
+        "scale": 0.8
+      }
+    },
+    {
+      "id": "chip-6",
+      "file-path": "../../assets/text/ads/cat-pet-travel.txt",
+      "anchor": "center",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 56,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 7.9,
+      "y": 1265,
+      "end": 8.8,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.22,
+        "easing": "ease-out-back",
+        "scale": 0.7
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.12
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.6em",
+        "padding-x": "0.75em",
+        "padding-y": "0.18em",
+        "color": "#FFFFFF"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000055",
+        "blur": 8,
+        "offset-y": 5
+      },
+      "sfx": "tick",
+      "bullet": {
+        "shape": "star",
+        "color": "#FFC857",
+        "gap": "0.35em",
+        "scale": 0.8
+      }
+    },
+    {
+      "id": "chip-7",
+      "file-path": "../../assets/text/ads/cat-puzzles.txt",
+      "anchor": "center",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 56,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 8.8,
+      "y": 1265,
+      "end": 9.7,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.22,
+        "easing": "ease-out-back",
+        "scale": 0.7
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.12
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.6em",
+        "padding-x": "0.75em",
+        "padding-y": "0.18em",
+        "color": "#FFFFFF"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000055",
+        "blur": 8,
+        "offset-y": 5
+      },
+      "sfx": "tick",
+      "bullet": {
+        "shape": "star",
+        "color": "#FFC857",
+        "gap": "0.35em",
+        "scale": 0.8
+      }
+    },
+    {
+      "id": "offer-kicker",
+      "file-path": "../../assets/text/ads/offer-kicker.txt",
+      "anchor": "top",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Bold.ttf",
+      "size": 40,
+      "color": "#FFC857",
+      "align": "center",
+      "start": 10.3,
+      "y": 165,
+      "max-width": "100%",
+      "enter": {
+        "effect": "fade",
+        "duration": 0.3
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      }
+    },
+    {
+      "id": "offer-1",
+      "file-path": "../../assets/text/ads/offer-big.txt",
+      "anchor": "top",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Black.ttf",
+      "size": 150,
+      "color": "#FFFFFF",
+      "align": "center",
+      "start": 10.35,
+      "max-width": "100%",
+      "enter": {
+        "effect": "pop",
+        "duration": 0.45,
+        "easing": "ease-out-back",
+        "scale": 0.4
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      },
+      "sfx": "pop",
+      "below": "offer-kicker",
+      "gap": -4
+    },
+    {
+      "id": "offer-2",
+      "file-path": "../../assets/text/ads/offer-big-2.txt",
+      "anchor": "top",
+      "space": "safe",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Black.ttf",
+      "size": 84,
+      "color": "#FFC857",
+      "align": "center",
+      "start": 10.5,
+      "max-width": "100%",
+      "enter": {
+        "effect": "slide",
+        "from": "bottom",
+        "distance": "3%",
         "duration": 0.35
       },
       "exit": {
         "effect": "fade",
-        "duration": 0.3
-      }
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      },
+      "below": "offer-1",
+      "gap": -40
     },
     {
       "id": "cta",
-      "file-path": "../../demo-assets/text/ads/cta-shop-now.txt",
-      "anchor": "bottom",
+      "file-path": "../../assets/text/ads/cta-shop-now.txt",
+      "anchor": "top",
       "space": "safe",
-      "y": "70%",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Black.ttf",
+      "size": 58,
+      "color": "#1B1250",
+      "align": "center",
+      "start": 10.3,
+      "y": 1166,
       "max-width": "100%",
-      "size": "5.2%",
-      "color": "#162550",
-      "start": 10.0,
-      "box": {
-        "enabled": true,
-        "color": "#F4BD68",
-        "radius": "0.6em",
-        "padding-x": "0.9em",
-        "padding-y": "0.35em"
-      },
-      "shadow": {
-        "enabled": false
-      },
       "enter": {
         "effect": "pop",
-        "duration": 0.4
+        "duration": 0.4,
+        "easing": "ease-out-back",
+        "scale": 0.4
       },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "box": {
+        "enabled": true,
+        "radius": "0.55em",
+        "padding-x": "0.9em",
+        "padding-y": "0.16em",
+        "color": "#FFC857"
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000066",
+        "blur": 10,
+        "offset-y": 6
+      },
+      "sfx": "pop",
       "pulse": {
         "amplitude": 0.06,
         "period": 0.9,
-        "delay": 0.5
-      },
-      "sfx": "pop"
+        "delay": 0.45
+      }
     },
     {
       "id": "shop-link",
-      "file-path": "../../demo-assets/text/ads/shop-link.txt",
-      "anchor": "bottom",
+      "file-path": "../../assets/text/ads/shop-link.txt",
+      "anchor": "top",
       "space": "safe",
-      "below": "cta",
-      "gap": "2%",
-      "size": "4.4%",
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-SemiBold.ttf",
+      "size": 42,
       "color": "#FFFFFF",
-      "start": 10.3,
+      "align": "center",
+      "start": 10.600000000000001,
+      "max-width": "100%",
       "enter": {
         "effect": "slide",
         "from": "bottom",
-        "duration": 0.4
-      }
+        "distance": "3%",
+        "duration": 0.35
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      },
+      "below": "cta",
+      "gap": 8
     },
     {
       "id": "note",
-      "file-path": "../../demo-assets/text/ads/tiktok-note.txt",
-      "anchor": "bottom",
+      "file-path": "../../assets/text/ads/tiktok-note.txt",
+      "anchor": "top",
       "space": "safe",
-      "below": "shop-link",
-      "gap": "1.5%",
-      "size": "3.6%",
-      "color": "#A9D5F0",
-      "start": 10.6,
+      "margin": 0,
+      "font": "../../assets/fonts/Poppins-Medium.ttf",
+      "size": 38,
+      "color": "#E6DCFF",
+      "align": "center",
+      "start": 10.9,
+      "max-width": "100%",
       "enter": {
         "effect": "fade",
-        "duration": 0.4
-      }
+        "duration": 0.35
+      },
+      "exit": {
+        "effect": "fade",
+        "duration": 0.25
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "#00000070",
+        "blur": 6,
+        "offset-y": 3
+      },
+      "below": "shop-link",
+      "gap": -4
     }
   ]
 }

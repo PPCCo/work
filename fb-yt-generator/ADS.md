@@ -16,7 +16,7 @@ One template per platform in `templates/ads/`. All are 1080x1920 (9:16), H.264 +
 - **Last 3 s**: pulsing SHOP NOW pill, `etsy.com/shop/EvrinGoods`, platform-specific note, riser then chime.
 
 ## Edit the copy
-All copy lives in `demo-assets/text/ads/*.txt` (hooks, features, notes, CTA, `shop-link.txt`). Replace `demo-assets/ads/logo-wide.png` with your real logo (wide, transparent PNG) and the products folder with your listings. Regenerate placeholder backgrounds with `python tools/make_ad_assets.py`.
+All copy lives in `assets/text/ads/*.txt` (hooks, features, notes, CTA, `shop-link.txt`). Replace `assets/ads/logo-wide.png` with your real logo (wide, transparent PNG) and the products folder with your listings. Regenerate placeholder backgrounds with `python tools/make_ad_assets.py`.
 
 ## Run
 
@@ -30,11 +30,11 @@ pip install pillow numpy jsonschema
 ```
 
 ```bash
-python etsy_clip.py -t templates/ads/tiktok.json -o ./out/tiktok.mp4        # render + platform check + ad audit
-python etsy_clip.py -t templates/ads/instagram-reels.json -o out/instagram-reels.mp4
-python etsy_clip.py -t templates/ads/pinterest.json -o out/pinterest.mp4
-python etsy_clip.py -t templates/ads/youtube-shorts.json -o out/youtube-shorts.mp4
-python etsy_clip.py -t templates/ads/facebook.json -o out/facebook.mp4
+python etsy_clip.py -t templates/ads/tiktok.json -o out1/tiktok.mp4
+python etsy_clip.py -t templates/ads/instagram-reels.json -o out1/instagram-reels.mp4
+python etsy_clip.py -t templates/ads/pinterest.json -o out1/pinterest.mp4
+python etsy_clip.py -t templates/ads/youtube-shorts.json -o out1/youtube-shorts.mp4
+python etsy_clip.py -t templates/ads/facebook.json -o out1/facebook.mp4
 
 python etsy_clip.py -t templates/ads/tiktok.json --preview auto --guides   # contact sheet with UI zones shaded
 python etsy_clip.py -t templates/ads/tiktok.json --audio-only -o track.m4a

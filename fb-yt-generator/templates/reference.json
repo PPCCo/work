@@ -5,8 +5,8 @@
   "_comment": "Keys starting with _ are ignored. Delete anything you don't need — missing keys fall back to the built-in defaults.",
 
   "inputs": {
-    "background": "../demo-assets/bg/background-xmas.jpg",
-    "products": "../demo-assets/products"
+    "background": "../assets/bg/background-xmas.jpg",
+    "products": "../assets/products"
   },
 
   "output": {
@@ -129,7 +129,7 @@
   "foreground-images": [
     {
       "id": "logo",
-      "file-path": "../demo-assets/logo/logo.png",
+      "file-path": "../assets/logo/logo.png",
       "width": "10%",
       "height": null,
       "fit": "contain",
@@ -148,7 +148,7 @@
     },
     {
       "id": "ribbon",
-      "file-path": "../demo-assets/brand/ribbon-green.png",
+      "file-path": "../assets/brand/ribbon-green.png",
       "width": "100%",
       "anchor": "bottom",
       "y": "103%",
@@ -160,7 +160,7 @@
   "foreground-text": [
     {
       "id": "headline",
-      "file-path": "../demo-assets/text/headline.txt",
+      "file-path": "../assets/text/headline.txt",
       "attach-to": "ribbon",
       "font": ["/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
       "font-weight": "bold",
@@ -192,7 +192,7 @@
     },
     {
       "id": "badge",
-      "file-path": "../demo-assets/text/badge.txt",
+      "file-path": "../assets/text/badge.txt",
       "anchor": "top-right",
       "margin": "5%",
       "size": "3%",

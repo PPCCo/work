@@ -3,8 +3,8 @@
   "name": "top-to-bottom",
   "description": "Products drop in from above with a small overshoot, rest, then fall out the bottom as the next one lands — energetic 'drop' rhythm. Products pass behind the ribbon, which sells depth.",
   "inputs": {
-    "background": "../demo-assets/bg/background-xmas.jpg",
-    "products": "../demo-assets/products"
+    "background": "../assets/bg/background-xmas.jpg",
+    "products": "../assets/products"
   },
   "output": { "preset": "etsy-square", "duration": 9, "poster-at": 1.5 },
   "background": { "fit": "cover", "vignette": 0.18 },
@@ -22,10 +22,10 @@
     "exit": { "to": "bottom", "distance": "offscreen", "duration": 0.6, "easing": "ease-in-cubic", "rotation": 8 }
   },
   "foreground-images": [
-    { "id": "logo", "file-path": "../demo-assets/logo/logo.png", "width": "12%", "anchor": "top-left", "margin": "5%" },
+    { "id": "logo", "file-path": "../assets/logo/logo.png", "width": "12%", "anchor": "top-left", "margin": "5%" },
     {
       "id": "ribbon",
-      "file-path": "../demo-assets/brand/ribbon-green.png",
+      "file-path": "../assets/brand/ribbon-green.png",
       "width": "100%",
       "anchor": "bottom",
       "y": "103%",
@@ -37,7 +37,7 @@
   "foreground-text": [
     {
       "id": "headline",
-      "file-path": "../demo-assets/text/headline.txt",
+      "file-path": "../assets/text/headline.txt",
       "attach-to": "ribbon",
       "font": ["/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
       "font-weight": "bold",
@@ -68,7 +68,7 @@
       "exit": { "effect": "none" }
     },
     {
-      "id": "badge", "file-path": "../demo-assets/text/badge.txt", "anchor": "top-right", "margin": "6%",
+      "id": "badge", "file-path": "../assets/text/badge.txt", "anchor": "top-right", "margin": "6%",
       "size": "2.8%", "transform": "uppercase", "color": "#1C2E40", "rotation": 6,
       "box": { "enabled": true, "color": "#F2C460", "radius": "0.5em" },
       "start": 0.4, "end": -0.25,

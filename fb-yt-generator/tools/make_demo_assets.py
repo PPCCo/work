@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-ROOT = Path(__file__).resolve().parent.parent / "demo-assets"
+ROOT = Path(__file__).resolve().parent.parent / "assets"
 (ROOT / "products").mkdir(parents=True, exist_ok=True)
 (ROOT / "text").mkdir(parents=True, exist_ok=True)
 rng = random.Random(3)

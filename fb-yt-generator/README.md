@@ -52,7 +52,7 @@ You can also edit the `USER SETTINGS` block at the top of `etsy_clip.py` (templa
 | `etsy-clip.schema.json` | JSON Schema (draft 2020-12). Strict, so typos are reported (e.g. `unknown key 'choreografy'`) |
 | `templates/*.json` | `slow`, `fade-in`, `top-to-bottom`, `carousel`, `ease-in`, `transform-scale`, plus `reference.json` (every option, with its defaults) |
 | `samples/` | Rendered MP4s and poster frames of every template |
-| `demo-assets/` | Placeholder background, products, logo, ribbon and text files |
+| `assets/` | Placeholder background, products, logo, ribbon and text files |
 
 ## Template in one screen
 

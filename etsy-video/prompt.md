@@ -34,6 +34,8 @@ Also create a JSON Schema for the template along with a brief/small description 
 I've stated some random ideas to give you a sense of what I want to achieve. I expect you to Act like a Video Director and a Professional Promotional Video creator and Developer, do a gap analysis of anything I might have missed, and come up with best ideas and configurations.
 
 ---
+---
+---
 # Video Ads
 
 I also want to create Video Ads to advertise my products on social media platforms TikTok, Instagram Reels, YouTube Shorts, Facebook, and Pinterest.
@@ -53,3 +55,28 @@ Also note that there should be a Hook in the first 2 seconds.
 ## IMPORTANT
 
 I've stated some random ideas to give you a sense of what I want to achieve. I expect you to Act like a Video Director and a Professional Promotional Video creator and Developer, and come up with best ideas and configurations.
+
+---
+---
+---
+# Modify templates
+
+I want to promote Christmas products, including classroom activities, christmas crafts, dinner table styling, pet sitter and holiday travel, party planner and games, family gift exchange system, party printables, Crosswords, Sudoku Puzzles, etc.
+
+I have a script `etsy_clip.py` that creates videos for Etsy thumbnail video as well as Video Ads for social media platforms TikTok, Instagram Reels, YouTube Shorts, Facebook, and Pinterest. The script works well, but the templates are not good, and the videos generated is not looking professional and aesthetically good, for example, Logo, text, products, everything coming on top of each other with so much empty space at the bottom, the hook text formatting is not so good, the logo is if not placed properly, and it is a transparent png with dark text, so on dark background, the visibility gets reduced.
+
+Act as a Marketing and Social Media Advertizing Expert and Video Producer who is an expert in creating promotional videos and ads, and review the contact sheets I've generated in `out/` folder via `python etsy_clip.py -t templates/ads/<PLATFORM>.json --preview auto --guides`. The update the templates in `templates/ads/` to give the videos a professional, creative, and attractive look.
+
+I also want you to add these promo features in every video (please rephrase them to Ad lingo):
+
+- 50% Christmas sale on all products
+- Make your Christmas with ...
+- Any other text you this would be good for advertizing as a Marketing and Advertizing Expert.
+
+# IMPORTANT
+
+- You are the expert, you need to come with ideas and changes as you see necessary, so feel free to use any version of logo or modify the log or add effects, or change anything you like to make the videos better. Feel free to change the templates configs, like preset, layout, width, color, choreography, etc.
+
+---
+---
+---

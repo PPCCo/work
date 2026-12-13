@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-ROOT = Path(__file__).resolve().parent.parent / "demo-assets"
+ROOT = Path(__file__).resolve().parent.parent / "assets"
 ADS = ROOT / "ads"
 TXT = ROOT / "text" / "ads"
 ADS.mkdir(parents=True, exist_ok=True)
