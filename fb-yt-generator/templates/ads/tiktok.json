@@ -104,8 +104,8 @@
   "products": {
     "choreography": "stagger",
     "size": {
-      "max-width": "40%",
-      "max-height": "22%"
+      "max-width": "44%",
+      "max-height": "27%"
     },
     "layout": {
       "type": "custom",
@@ -189,9 +189,9 @@
       "space": "safe",
       "margin": 0,
       "start": 0.2,
-      "width": 500,
-      "x": -14,
-      "y": -22,
+      "width": 440,
+      "x": 180,
+      "y": -20,
       "enter": {
         "effect": "wipe",
         "from": "left",

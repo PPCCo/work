@@ -104,8 +104,8 @@
   "products": {
     "choreography": "stagger",
     "size": {
-      "max-width": 220,
-      "max-height": 278
+      "max-width": 270,
+      "max-height": 340
     },
     "layout": {
       "type": "fan",
@@ -159,9 +159,9 @@
       "space": "safe",
       "margin": 0,
       "start": 0.2,
-      "width": 430,
-      "x": -14,
-      "y": -22,
+      "width": 440,
+      "x": 180,
+      "y": -20,
       "enter": {
         "effect": "wipe",
         "from": "left",
@@ -501,7 +501,7 @@
       "color": "#1B1250",
       "align": "center",
       "start": 4.0,
-      "y": 900,
+      "y": 950,
       "end": 5.2,
       "max-width": "100%",
       "enter": {
@@ -546,7 +546,7 @@
       "color": "#1B1250",
       "align": "center",
       "start": 5.2,
-      "y": 900,
+      "y": 950,
       "end": 6.4,
       "max-width": "100%",
       "enter": {
@@ -591,7 +591,7 @@
       "color": "#1B1250",
       "align": "center",
       "start": 6.4,
-      "y": 900,
+      "y": 950,
       "end": 7.6,
       "max-width": "100%",
       "enter": {
@@ -636,7 +636,7 @@
       "color": "#1B1250",
       "align": "center",
       "start": 7.6,
-      "y": 900,
+      "y": 950,
       "end": 8.8,
       "max-width": "100%",
       "enter": {
@@ -681,7 +681,7 @@
       "color": "#1B1250",
       "align": "center",
       "start": 8.8,
-      "y": 900,
+      "y": 950,
       "end": 10.0,
       "max-width": "100%",
       "enter": {
@@ -726,7 +726,7 @@
       "color": "#1B1250",
       "align": "center",
       "start": 10.0,
-      "y": 900,
+      "y": 950,
       "end": 11.2,
       "max-width": "100%",
       "enter": {
@@ -771,7 +771,7 @@
       "color": "#1B1250",
       "align": "center",
       "start": 11.2,
-      "y": 900,
+      "y": 950,
       "end": 12.4,
       "max-width": "100%",
       "enter": {
@@ -816,7 +816,7 @@
       "color": "#1B1250",
       "align": "center",
       "start": 12.4,
-      "y": 900,
+      "y": 950,
       "end": 13.6,
       "max-width": "100%",
       "enter": {
@@ -952,7 +952,7 @@
       "color": "#1B1250",
       "align": "center",
       "start": 13.8,
-      "y": 828,
+      "y": 910,
       "max-width": "100%",
       "enter": {
         "effect": "pop",
