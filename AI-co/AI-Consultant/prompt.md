@@ -22,3 +22,9 @@ The point is, I can help organizations improve their efficiency and achieve spec
 Since this is the first time I'm trying to work as an individual expert, I would also like some guidance on what type of strategies and activities I can perform to promote and advertize myself, present/pitch myself, find new clients, organize and manage my business, etc.
 
 Keep the ideas and strategies at a high level and broader in scope so I can later go deep into each of the strategies and ideas you give me. What would be even better, you give me prompts for each of the ideas and strategies, with some context of the goal/objective, that I can give to an AI Agent in a new session to go deep into them.
+
+---
+
+i'm building a software consultancy company in australia that offers software development and testing services and specializes in leveraging AI in development, optimizing AI Cost, building Autonomous Claude frameworks, etc.
+
+I want you to analyze the prospect of success as a small company in a big market with players. I'm trying to understand what are the chances of success
