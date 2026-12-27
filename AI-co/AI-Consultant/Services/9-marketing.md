@@ -1,0 +1,3 @@
+## 9 Marketing
+
+Marketing has always been my Achilles heel. And this is where I need most help from you. Act as a Sales and Marketing Expert and give me detailed everything, like the strategy, plan, implementation, platforms and avenues to find the clients. Should I personally visit companies, send emails, cold call, what to pitch to them, how to start my itch, what to offer, what to avoid, and what not to say. Everything you can think of.

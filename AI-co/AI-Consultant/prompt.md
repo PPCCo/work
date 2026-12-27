@@ -6,7 +6,7 @@ For last 2.5 yrs, I've been working with different AI tools including Cursor, Cl
 
 With my 30 yrs experience in full-stack development and test automation, and 2.5 yrs working with AI tools, I believe I can help software and IT organizations achieve high efficiency and better quality, not just in software development, but also in daily operations, processes, HR, and many other areas. I can either help them achieve specific objectives and goals, or train their staff in using AI tools in a better way to achieve higher efficiency.
 
-Some of the benefits I can think of offering as a consultant are:
+Some of the services and benefits I can think of offering as a consultant are:
 
 - If hired for a project, deliver work of at least 2-3 persons by using AI Tools
 - Deliver code quality of highest standards, following industry standards and practices

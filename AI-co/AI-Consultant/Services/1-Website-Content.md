@@ -1,0 +1,4 @@
+Act as a Marketing Expert, Advertizing Specialist, and an Experience Website and UX designer, and based on the company context I gave you above, I want you to create a comprehensive plan for a website, including branding and profile, website layout, dynamic elements, Navigation flows, CTAs design, Landing page design and content focused on important elements, the design of sub-pages with details and contents in those pages. "And anything else I have missed out". After analyzing and creating the content and every little thing you that needs to be added to the website, to make the content and the design that would be elegant, and designed to appeal to the target audience, create the the full website.
+
+The content should make a business owner, CTO, CIO or Head of Engineering recognise a problem they want solved.
+

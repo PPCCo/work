@@ -1,523 +1,89 @@
 # **Business strategy: Independent AI transformation and software engineering consultancy**
 
-## **1. My initial assessment: This is feasible, and you have a strong foundation**
 
-I believe this is a commercially viable business opportunity. More importantly, your experience gives you a stronger starting position than someone who has only learned to use AI tools and is now marketing themselves as an AI consultant.
+---
+Claude Partner Network (`https://scalestation.io/blog/claude-consulting-australia`)
 
-Your key advantage is the combination of:
+---
+## Production deployment experience
+A proof-of-concept is cheap to build. Production systems require prompt engineering, evaluation pipelines, error handling, latency management, and documentation. The gap between the two is where most mid-market AI projects fail. Ask specifically: "Can you show us a system you have running in production for a comparable business?" If they cannot, move on.
 
-- **30 years of software engineering experience:** You understand how enterprise applications are designed, built, tested, deployed, maintained, and secured.
-- **Extensive test automation experience:** You understand quality engineering, automation frameworks, test strategy, reliability, and delivery standards.
-- **Practical AI-assisted engineering experience:** You have spent approximately 2.5 years applying tools such as Claude Code, Cursor, GitHub Copilot, and different AI models to real development work.
-- **Agentic software engineering experience:** You have built Software Factories with agents, commands, hooks, scripts, standards, templates, workflows, and reusable engineering assets.
-- **Consulting experience:** You understand working with enterprise clients and delivering outcomes in professional consulting environments.
+## Technical certification
+The Claude Certified Architect (CCA-F) is the clearest external signal of implementation competence. 
 
-The distinction I would make is this:
+## Scope clarity and pricing transparency
+We give you a proposal for the discovery phase before any major commitment.
 
-**Do not position yourself merely as an AI tools expert. Position yourself as an AI Transformation and Engineering Productivity Consultant.**
+---
 
-The tools are not the product. The business outcome is the product.
+---
+Create a go-to-market plan, including everything, from setting up as a startup, growth plan, Marketing and outreach strategy, pitch strategy, target market strategy, online and offline forums and events to go for increasing visibility, partnership programs to pursue
 
-An organisation is unlikely to pay a significant consulting fee just because you know Claude, Cursor, or Copilot. It is much more likely to pay you to reduce its software delivery costs, improve productivity, automate repetitive work, improve quality, accelerate operations, or help its workforce use AI effectively.
 
-That distinction should influence practically everything: your company name, website, services, proposals, pricing, marketing and sales strategy.
 
-## **2. The business opportunity you should pursue**
+qqq
+## Target market
+I want to target organisations that either want to cut down on IT spending, or are stalling moving AI pilots into dependable production. I want to target Upper-SME and mid-market first: Engineering leaders who move faster than tier-1 government tenders but still have real budgets and painful maintenance bills.
 
-I would build the business around three complementary areas.
+The goal is to help companies in:
 
-**1. AI-powered software engineering**
+- Cutting down on IT spending
+- Make the AI development more secure by putting guardrails
+- Make the code more robust by improving test coverage and having good Unit/Integration/API/e2e Automated Tests
 
-Help software organisations build and deliver better software, faster and more economically.
+A realistic model includes:
+• Target buyer size - Startups, Upper-SME, mid-market, Lean teams handling big businesses
+• Delivery model - solo founder with a small local and offshore team
+• Primary acquisition channel - existing network, outbound, partnerships qqq
 
-**2. AI transformation and business automation**
+## Service Offering and "ROI" pitch
+Instead of over-indexing on a single vendor label and calling the whole company an "Autonomous Claude" shop can trigger lock-in push back. So I want Veynro to offer model-aware, governed systems, including qqqqqqq with Claude as your main expertise.
 
-Help IT and non-IT organisations redesign workflows, automate operations, and use AI to improve efficiency.
+'AI expert' is crowded and hard to sell. A specific outcome, such as an agentic delivery framework with measured results in regulated teams, is not. See Positioning.
 
-**3. AI enablement and professional training**
+I want you create a strong "ROI" pitch, for example:
 
-Teach developers, managers, business analysts and operational teams to use AI tools and agentic workflows effectively.
+- The "pilot-to-production" and cost gap pitch, helping teams tame runaway LLM/agent spend, latency, and brittle outputs
+- A diagnostic wedge, not staff aug: Offering a fixed-price AI cost/architecture/QA audit or 2–4 week autonomous workflow sprint that converts into implementation.
+- Testing as a trust wedge: Pairing AI-accelerated builds with automated verification, CI/CD quality gates, and auditability directly addresses buyer anxiety around regressions and compliance (such as APRA CPS 230 expectations and privacy/automated-decision scrutiny)
 
-These three areas reinforce each other. A client might initially engage you to assess its software development process, then commission you to implement an AI engineering framework, and finally engage you to train its developers and engineering managers.
 
-You should not restrict yourself to software development. However, I would use software engineering as your initial credibility anchor, because that is where your experience and demonstrable expertise are strongest.
+## Claude consulting engagement
+Claude consulting engagement would cover one or more of the following:
 
-## **3. The positioning I recommend**
+- **Strategic assessment**: We identify where Claude can creates measurable value in your operations, prioritised by effort-to-return ratio
+- **Proof-of-concept development**: We build a contained working prototype to validate the use case before committing to full implementation
+- **Production deployment**: Building the agent, prompt architecture, API integration, and infrastructure required to run Claude in live operations
+- **Model Context Protocol (MCP) integration**: Connecting Claude to internal tools, CRMs, databases, and external data sources using Anthropic's open integration standard
+- **Ongoing optimisation**: Monitoring performance, refining prompts, and improving outputs as the model and business requirements evolve
 
-I would avoid a broad identity such as *AI Consultant*, because it is vague and places you alongside thousands of people offering generic AI training, chatbot development and prompt engineering.
+## Claude Consulting Engagement Phases
 
-A stronger positioning would be:
+**Discovery and scoping**:
+Our consultant audits your current operations, identifies AI-eligible processes, and produces a prioritised use-case map. The output is a recommendation on where to start and a realistic assessment of build complexity.
 
-Recommended positioning
+**Build and integration**:
+Our consultant designs the prompt architecture, builds any required agents using Anthropic's Agent SDK, and integrates Claude into your existing stack (CRM, marketing automation, data warehouse, or internal tools) via API or MCP. Most production deployments also involve setting up evaluation pipelines to measure output quality.
 
-# **AI Transformation & Engineering Productivity Consultant**
+**Operationalisation and handover**:
+The consultant trains your internal team, documents the system, and either exits or moves into a managed services model. For companies without in-house AI capability, managed services is the more common outcome.
 
-**Helping organisations achieve more with AI — through intelligent automation, agentic engineering, workforce enablement and operational transformation.**
+The scope varies significantly based on use case. A simple content automation workflow might run for four to six weeks. A full agentic pipeline connecting Claude to your CRM, data warehouse, and customer communication tools might take three to four months.
 
-30 years of software engineering and test automation experience, combined with hands-on expertise building AI-powered software development systems.
+For B2B mid-market companies in ANZ, the highest-return use cases in 2026 are sales intelligence (summarising call notes, drafting outreach, updating CRM records), content operations (briefing, drafting, and reviewing blog and email content at scale), and internal knowledge management (answering team questions using company documentation as context).
 
-Other possible professional titles:
+---
+---
+---
+---
+---
+---
 
-| Title                                   | Best use                                      |
-| --------------------------------------- | --------------------------------------------- |
-| AI Transformation Consultant            | Broad business and organisational engagements |
-| AI Engineering Consultant               | Software and technical engagements            |
-| AI Productivity & Automation Consultant | Non-IT and operational clients                |
-| Agentic AI Solutions Architect          | Enterprise AI systems and agentic frameworks  |
-| AI Engineering Productivity Strategist  | Engineering leadership and transformation     |
+## 10. Setting up the business in Australia
 
-My preference is to use one primary title, with specialised service descriptions underneath it. This avoids confusing prospective clients with too many identities.
+This is where I would be careful not to spend money unnecessarily. I do not need to establish a large company, employ people or rent an office to begin consulting internationally.
 
-## **4. The business model: Start as an independent expert, grow into a specialist consultancy**
-
-I would not recommend immediately building a large consulting company, hiring staff, or investing heavily in branding and advertising.
-
-Instead, use a staged model:
-
-1. **Stage 1 — Independent consultant**
-
-   Sell your expertise directly. Validate demand, build credibility, acquire initial clients and generate revenue with minimal overhead.
-2. **Stage 2 — Specialist consultancy**
-
-   Turn successful engagements into repeatable services, assessment methods, training programmes, implementation packages and reusable intellectual property.
-3. **Stage 3 — Boutique AI consultancy**
-
-   Bring in specialist contractors or employees to deliver larger engagements, while you lead client relationships, architecture, strategy and quality.
-4. **Stage 4 — Scalable consulting business**
-
-   Offer recurring advisory arrangements, enterprise training, managed AI engineering enablement and potentially licensed frameworks or tools.
-
-This approach lets you test the market before taking on substantial financial commitments.
-
-## **5. Services you could offer**
-
-I would develop a comprehensive service catalogue, but launch with only three or four clearly defined services. The catalogue can expand as you identify what customers are willing to pay for.
-
-### **A. AI-powered software engineering**
-
-This should be your flagship technical offering.
-
-| Service                              | What you deliver                                                                  | Business benefit                              |
-| ------------------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------- |
-| AI Software Factory                  | Design and implement agentic full-stack software development frameworks           | Automated, repeatable software delivery       |
-| AI-assisted full-stack development   | Build frontend, backend, APIs, databases and integrations                         | Faster development and reduced delivery costs |
-| Agentic engineering frameworks       | Agents, commands, hooks, skills, scripts, workflows and reusable assets           | Standardised engineering practices            |
-| AI-powered test automation           | Unit, integration, API, UI and E2E automation                                     | Improved coverage and reduced manual testing  |
-| AI code quality engineering          | Architecture reviews, refactoring, code reviews and quality gates                 | More maintainable and reliable applications   |
-| Legacy application modernisation     | Analyse, refactor, migrate and modernise existing applications                    | Reduced technical debt                        |
-| API and integration development      | Automated integration of applications, services and enterprise systems            | Less manual integration effort                |
-| AI engineering optimisation          | Model selection, context management, prompt engineering and token optimisation    | Lower AI consumption costs                    |
-| AI development workflow optimisation | Automate requirements, design, implementation, reviews, testing and documentation | Faster end-to-end development                 |
-
-**A particularly valuable differentiator: Software Factory as a service.**
-
-You could sell an engagement where you assess a company's current software development practices and implement a complete AI-powered engineering environment.
-
-For example:
-
-**AI Software Factory**
-
-Illustrative delivery architecture
-
-**AI agents**
-
-Specialised development roles
-
-**Workflows**
-
-End-to-end orchestration
-
-**Engineering assets**
-
-Commands, hooks and templates
-
-**Standards**
-
-Security and quality gates
-
-**Testing**
-
-Automated verification
-
-**Optimisation**
-
-Cost and productivity metrics
-
-**Outcome: a repeatable, measurable AI-assisted software delivery capability.**
-
-You can offer three levels:
-
-1. **Foundation:** Configure AI development tools, engineering standards, prompts and workflows.
-2. **Advanced:** Implement specialised agents, automated testing, autonomous workflows, code reviews and CI/CD integrations.
-3. **Enterprise:** Establish a complete Software Factory with governance, security, reusable assets, observability, model optimisation and organisational adoption.
-
-This is potentially more valuable than charging for individual development tasks because you are building an organisational capability.
-
-### **B. AI transformation and business automation**
-
-This is how you expand beyond IT departments.
-
-| Service                        | Potential applications                                                        |
-| ------------------------------ | ----------------------------------------------------------------------------- |
-| AI opportunity assessment      | Identify where AI can save time, costs and resources                          |
-| Business process automation    | Automate repetitive administrative and operational activities                 |
-| Workflow automation            | Connect business applications, databases, APIs and AI agents                  |
-| Internal knowledge assistants  | Build assistants that search company documents, procedures and knowledge      |
-| Document processing            | Extract, classify, validate and summarise documents                           |
-| Reporting automation           | Generate management reports and operational summaries                         |
-| Customer service automation    | AI-assisted enquiries, support ticket classification and response drafting    |
-| Sales and marketing automation | Research prospects, draft proposals, prepare campaigns and manage follow-ups  |
-| Business intelligence          | Natural-language access to business data and analytical reporting             |
-| Process documentation          | Generate SOPs, process documentation and internal knowledge bases             |
-| AI governance and adoption     | AI usage policies, risk assessments, implementation guidelines and monitoring |
-
-Some specific non-IT examples worth exploring:
-
-**Human Resources**
-
-- Job description and position specification generation.
-- Employee onboarding and induction workflows.
-- Training material generation.
-- HR policy knowledge assistants.
-- Administrative correspondence and documentation.
-
-**Finance and administration**
-
-- Invoice and receipt processing.
-- Financial document classification.
-- Reconciliation assistance.
-- Purchase order workflows.
-- Automated reporting and spreadsheet analysis.
-
-**Management and operations**
-
-- Meeting summaries and action tracking.
-- Project status reporting.
-- Operational performance dashboards.
-- Procedure documentation.
-- Business knowledge management.
-
-**Sales and customer relationships**
-
-- Lead research and qualification support.
-- Proposal and quotation preparation.
-- CRM data enrichment.
-- Customer correspondence.
-- Follow-up workflow automation.
-
-An important distinction: you would automate administrative assistance and information processing, not blindly delegate consequential employment, financial, legal or other high-impact decisions to AI. Such applications need suitable governance and human oversight.
-
-### **C. AI education, training and workforce enablement**
-
-I believe this could become one of your most scalable service lines.
-
-Most organisations do not need every employee to become an AI expert. They need employees to understand how AI can change the way they perform their particular jobs.
-
-I would offer role-based programmes.
-
-| Audience                       | Training areas                                                                               |
-| ------------------------------ | -------------------------------------------------------------------------------------------- |
-| Software developers            | Claude Code, Cursor, Copilot, agentic development, code generation, testing and debugging    |
-| Senior developers / architects | AI architecture, orchestration, context engineering, agent design and engineering governance |
-| QA engineers                   | AI-assisted test design, automation generation, test analysis and intelligent testing        |
-| Business analysts              | Requirements engineering, process modelling, documentation and analysis                      |
-| Project managers               | AI-assisted planning, reporting, risk management and project tracking                        |
-| HR professionals               | Recruitment administration, employee documentation, onboarding and knowledge assistance      |
-| Finance teams                  | Spreadsheet automation, reporting, document processing and analysis                          |
-| Marketing teams                | Research, content workflows, campaign development and performance analysis                   |
-| Executives and managers        | AI strategy, opportunity identification, ROI, governance and organisational adoption         |
-| General workforce              | Practical AI literacy, research, writing, summarisation and productivity                     |
-
-I would avoid selling generic one-day prompt-engineering workshops as your primary product.
-
-Instead, sell **AI Productivity Transformation Programmes**.
-
-For example, a programme could include:
-
-- Assessment of existing employee workflows.
-- Identification of AI opportunities for each role.
-- Customised training.
-- Practical exercises using real-world business scenarios.
-- Creation of reusable prompts, workflows and templates.
-- Follow-up mentoring and adoption assessment.
-- Measurement of time saved and improvements achieved.
-
-The follow-up component is important. Training without adoption often produces very little lasting business value.
-
-### **D. AI advisory and strategic consulting**
-
-You can also provide advisory services without necessarily implementing software yourself.
-
-These could include:
-
-- AI strategy development.
-- AI adoption roadmaps.
-- AI maturity assessments.
-- AI tool and platform selection.
-- Build-versus-buy analysis.
-- AI implementation business cases.
-- Vendor and solution assessments.
-- AI governance frameworks.
-- Fractional Head of AI Engineering.
-- Fractional AI Transformation Lead.
-- Technology architecture advisory.
-- Engineering productivity assessments.
-
-This is particularly useful for organisations that have a budget and an interest in AI but do not know where to start.
-
-## **6. Productise your consulting services**
-
-One of the biggest mistakes independent consultants make is selling themselves only by the hour.
-
-Instead, create clearly defined offerings that customers can understand and purchase.
-
-I would start with these five packages.
-
-Best entry-level offer
-
-**Package 1 — AI Productivity & Readiness Assessment**
-
-Assess how an organisation currently works and identify where AI can make a measurable difference.
-
-Deliverables: current-state assessment, opportunities register, prioritised roadmap, estimated ROI and recommended tools.
-
-**Package 2 — AI Software Factory Implementation**
-
-Design, configure and implement an AI-assisted software engineering environment.
-
-Deliverables: architecture, agents, workflows, standards, commands, hooks, testing automation, documentation and adoption plan.
-
-**Package 3 — AI Workforce Enablement**
-
-Train a team or an entire department in practical AI adoption.
-
-Deliverables: workshops, role-specific training, practical exercises, reusable templates, staff guidelines and post-training support.
-
-**Package 4 — AI Workflow Automation**
-
-Identify and automate one or more business processes.
-
-Deliverables: process analysis, solution design, automation implementation, testing, documentation and handover.
-
-Recurring revenue opportunity
-
-**Package 5 — Fractional AI Engineering & Transformation Advisor**
-
-Become an ongoing external AI expert for an organisation.
-
-Deliverables: regular strategy sessions, technical guidance, implementation reviews, employee enablement, AI governance and continuous optimisation.
-
-### **The customer journey**
-
-Your services should encourage customers to progress from a small engagement to a larger one.
-
-**Initial assessment**
-
-Understand problems and identify opportunities
-
-**Pilot project**
-
-Prove measurable value on a limited scope
-
-**Implementation**
-
-Deploy the solution across the organisation
-
-**Training and adoption**
-
-Enable the workforce to use it effectively
-
-**Ongoing advisory and optimisation**
-
-Recurring monthly engagement
-
-This model helps you avoid constantly searching for new clients to replace one-off projects.
-
-## **7. Your competitive advantage: What you should actually sell**
-
-You mentioned several benefits, including delivering the work of two or three developers, high-quality code, high test coverage and token optimisation.
-
-I would expand and organise those into the following value propositions.
-
-| Value proposition               | What it means to the client                                      |
-| ------------------------------- | ---------------------------------------------------------------- |
-| Higher engineering throughput   | More development work completed with the available team          |
-| Reduced development costs       | Less manual effort and improved resource utilisation             |
-| Faster time to market           | Shorter development and release cycles                           |
-| Improved code quality           | Consistent architecture, standards and maintainability           |
-| Better test automation          | More comprehensive, meaningful automated verification            |
-| Reduced regression risk         | Earlier identification of defects                                |
-| Lower AI operating costs        | Optimised model selection, token consumption and agent execution |
-| Improved documentation          | Consistent technical and operational documentation               |
-| Reusable engineering capability | Frameworks and workflows that teams can continue using           |
-| Reduced technical debt          | Better refactoring and modernisation workflows                   |
-| Workforce productivity          | Less time spent on repetitive activities                         |
-| Knowledge preservation          | Internal knowledge made more accessible and reusable             |
-| Improved operational efficiency | More work handled without proportionately increasing headcount   |
-| Better management visibility    | Reporting, metrics and AI-assisted decision support              |
-| Faster employee onboarding      | Employees become productive with AI tools more quickly           |
-| Continuous improvement          | Processes are measured, reviewed and optimised                   |
-
-### **One very important recommendation: Be careful with productivity promises**
-
-I would not advertise:
-
-"Guaranteed to deliver the work of three developers."
-
-That is an ambitious commercial proposition, but the results will depend on the existing team, software complexity, architecture, testing requirements, governance and the nature of the work.
-
-Australian advertising rules require performance and benefit claims to be accurate and supported by reasonable grounds.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://www.accc.gov.au\&sz=32)
-
-ACCC
-
-
-
-Instead, I would use:
-
-> We help software engineering teams substantially increase delivery capacity through AI-powered development, intelligent automation and agentic engineering workflows. We measure improvements in delivery speed, quality, cost and overall engineering productivity.
-
-You can then use an initial pilot to demonstrate a specific productivity improvement.
-
-### **How to measure your value**
-
-Establish baseline measurements before implementation.
-
-For software organisations:
-
-- Development task completion time.
-- Feature delivery cycle time.
-- Pull request review and merge time.
-- Automated test coverage and test effectiveness.
-- Defect escape rate.
-- Rework required after AI-generated changes.
-- Deployment frequency and release reliability.
-- AI token consumption and cost per successfully completed task.
-
-For non-IT organisations:
-
-- Administrative hours saved.
-- Document processing time.
-- Report preparation time.
-- Customer response time.
-- Error and rework rates.
-- Workflow completion time.
-- Employee adoption and satisfaction.
-
-This gives you something much more persuasive than simply saying you know AI tools.
-
-## **8. Who should you target?**
-
-I would not initially target every organisation in every industry. That would make your marketing too broad.
-
-You need to identify the customers most likely to recognise the value of your experience and have the budget to engage you.
-
-### **Recommended target segments**
-
-| Priority | Customer segment                       | What to sell                                                                |
-| -------- | -------------------------------------- | --------------------------------------------------------------------------- |
-| 1        | Software companies and SaaS businesses | Software Factories, engineering productivity and AI development             |
-| 2        | IT consultancies and digital agencies  | AI development enablement, delivery acceleration and white-label consulting |
-| 3        | Mid-sized businesses                   | AI assessments, workflow automation and employee training                   |
-| 4        | Enterprise IT departments              | Agentic engineering frameworks and AI transformation                        |
-| 5        | Startups                               | AI-assisted product development and technical advisory                      |
-| 6        | Professional services firms            | Document processing, knowledge systems and workflow automation              |
-| 7        | Training and education organisations   | AI workforce enablement and practical AI training                           |
-
-### **Your ideal initial customer**
-
-I would prioritise software companies with approximately 10–200 developers or employees.
-
-Why?
-
-They are likely to have:
-
-- Existing development processes that can be improved.
-- Developers who already understand the importance of engineering quality.
-- Delivery pressure and resource constraints.
-- A measurable software delivery process.
-- A budget for engineering transformation.
-- A need to adopt AI without compromising quality.
-
-A second excellent target is smaller IT consulting firms.
-
-**Consider becoming their external AI engineering specialist.**
-
-For example, an established consultancy may have 20 developers but lack the internal knowledge to create an effective agentic development framework. You could design and implement the framework, train their developers and provide ongoing advisory support.
-
-This can be easier than persuading a completely unfamiliar business to trust a new independent consultant.
-
-### **Geographic strategy**
-
-I would approach the market in this order:
-
-[Zu heiß? Die 7 besten Reiseziele, um der Sommerhitze zu entfliehen | Condé Nast Traveller Germany](https://images.openai.com/static-rsc-4/_-oSH72J51ZUd63JNCsWDpv3Qb-_y8WkCvSgsKstQpi3WqFv1z3zJ8sIlk6fry9a_GY0zZJ12tkUeENmrkR7Gwa-JOHPQSfbcgU2GFmgiwLI329Ie_CBS04qAXdNfLz7Xy1EFMEj-mJ7AudJznFz7rkzmwDpQg5m3I2hmGlyQEE?purpose=inline)
-
-**1. Australia**
-
-Build references, establish initial clients and develop case studies.
-
-[Termasuk di Indonesia, 15 Kota Terbersih di Asia Tenggara | IDN Times](https://images.openai.com/static-rsc-4/OQv4i6D-cBu9vWsTcX8hrFxpryVtnHo0wJVE7KypWgdFcCOo88MD8WSCY4shyr7QVryHhHFpC32QY6PbTww-FMDDy8AWFwZ8g8beRMfDrQtl9wziebgEmSUoLK3ZeTzM467LKelZp56mSv4ZHdgsurgqiCD9aRucE_tPbAj_gPQ?purpose=inline)
-
-**2. Singapore and New Zealand**
-
-Expand through regional business networks and English-speaking engagements.
-
-[لندن تطيح باريس من عرش أكبر بورصة في أوروبا](https://images.openai.com/static-rsc-4/hmvf9QZ4WgsTKJyceU9wT5b46rhm_QqDrNY_Sb0mO9eIB9K2huYNPYKOtCUrvOfhz8nD00pOiGW2eVUsL6zOMd0tIWy-YYlGAWUIOXn-mefOAX7t4B38Hzk6XAQV_NuZAIpRCYih9IDVEMcrGby-OWoMJRhiKlo0ziDijflsi8k?purpose=inline)
-
-**3. United Kingdom and Europe**
-
-Target software businesses, consultancies and distributed engineering teams.
-
-[Aerial view of Manhattan in New York](https://images.openai.com/static-rsc-4/I_567xP2DrpNmTJBd5QdNlByrgBGwUudriRPhMh7LIvIhf5rl5PYolNqSIcsnmezlBdXhDTJbF0_9Qvj1SFm65hy2ZZTs-UcipkY6E5BX6M4DKs7i-a1uaxZl0kz6MALmsy-WBG9Y9he2rV7Ny0NdoQMscv-t1Y7U9gSyIk6AdTpEd4v2dzW-ormvLWPj3vN?purpose=inline)
-
-**4. United States and Canada**
-
-Expand into a much wider technology and consulting market once your delivery model is established.
-
-You do not need physical offices in these countries to sell remote consulting services. However, international engagements still require attention to local taxation, withholding, privacy, contracting and regulatory requirements.
-
-## **9. Pricing and revenue models**
-
-I would use a combination of pricing models rather than relying exclusively on hourly billing.
-
-| Pricing model            | Suitable for                                                         |
-| ------------------------ | -------------------------------------------------------------------- |
-| Fixed-price engagement   | Assessments, audits, training programmes and defined implementations |
-| Daily consulting rate    | Hands-on development, advisory and implementation                    |
-| Project-based pricing    | Software Factory implementation and automation projects              |
-| Monthly retainer         | Ongoing advisory and fractional AI leadership                        |
-| Training per team        | Department or organisation-wide workshops                            |
-| Training per individual  | Open enrolment programmes                                            |
-| Licensing / subscription | Future reusable frameworks, templates and tools                      |
-| Outcome-based component  | Carefully defined engagements with measurable outcomes               |
-
-### **My recommended pricing strategy**
-
-Use three commercial levels:
-
-**Level 1 — Advisory:** You identify the problem, assess the opportunity and provide a roadmap.
-
-**Level 2 — Implementation:** You build, configure and deploy the solution.
-
-**Level 3 — Ongoing partnership:** You maintain, optimise, support and continuously improve the capability.
-
-Avoid competing with low-cost freelancers. Your 30 years of experience should allow you to compete on outcomes, judgement, reduced delivery risk and technical expertise, rather than the cheapest hourly rate.
-
-For pricing, calculate the effective rate you need based on your income target, working days, non-billable business development time, insurance, software, tax and other operating expenses. Then test that against what your target customers are willing to pay.
-
-I would develop a separate pricing schedule for Australian, US, UK and other international clients, with contracts specifying the currency, payment terms, applicable taxes and exchange-rate responsibilities.
-
-An important commercial rule: charge for discovery or detailed assessment work. Do not allow every prospective client to consume several hours of free consulting before deciding whether to hire you.
-
-## **10. Setting up the business in Australia**
-
-This is where I would be careful not to spend money unnecessarily.
-
-You do not need to establish a large company, employ people or rent an office to begin consulting internationally.
-
-However, you need an appropriate legal structure, commercial documentation, professional insurance and financial processes.
+However, build me an appropriate legal structure, commercial documentation, professional insurance and financial processes.
 
 ### **A. Sole trader versus Pty Ltd**
 
@@ -537,68 +103,36 @@ There are two main structures worth considering initially.
 
 A Pty Ltd is a separate legal entity, but it does not eliminate every form of personal liability. Directors also have their own legal obligations.&#x20;
 
-[image](https://www.google.com/s2/favicons?domain=https://business.gov.au\&sz=32)
+**Recommendation:**
 
-business.gov.au+2
-
-
-
-**My recommendation:**
-
-Begin with the simplest suitable structure, unless your accountant or lawyer identifies a compelling reason to establish a company immediately.
-
-There is an additional consideration in your circumstances: you previously established an Australian sole-trader business for your print-on-demand activities and registered for GST.&#x20;
-
-You may be able to operate your consulting activities through the same sole-trader entity and ABN, rather than creating an entirely new entity.
-
-However, consider these points:
-
-- Consulting and print-on-demand are quite different business activities.
-- You may want a separate registered business name for the consulting brand.
-- Keep separate accounting categories and preferably dedicated banking arrangements so you can measure each activity independently.
-- Your personal liability as a sole trader extends across your business activities and personal assets.
-- A consulting-related claim could therefore expose assets associated with your other activities.
-
-This last point is worth discussing with an accountant and insurance broker before accepting substantial consulting engagements.
+Begin with the simplest suitable structure, unless the accountant or lawyer identifies a compelling reason to establish a company immediately.
 
 ### **B. Business and brand registration**
 
-You need to distinguish between:
+I need to distinguish between:
 
-1. **Legal entity:** You personally as a sole trader, or your Pty Ltd company.
-2. **Business name:** The name under which customers see and engage your consultancy.
-3. **Personal brand:** Your professional identity and reputation.
-4. **Trademark:** A potentially enforceable legal right protecting your brand.
+1. **Legal entity:** I personally as a sole trader, or my Pty Ltd company.
+2. **Business name:** The name under which customers see and engage my consultancy.
+3. **Personal brand:** My professional identity and reputation.
+4. **Trademark:** A potentially enforceable legal right protecting my brand.
 
-Registering a business name does not automatically give you exclusive trademark rights.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://www.asic.gov.au\&sz=32)
-
-ASIC+1
-
-
+Registering a business name does not automatically give me exclusive trademark rights.&#x20;
 
 I would create:
 
 - A professional personal website.
 - A consulting business name that can accommodate expansion beyond software engineering.
-- A professional email address using your own domain.
+- A professional email address using my own domain.
 - A LinkedIn profile aligned with the consulting proposition.
 - A separate consulting portfolio.
 
-Do not choose a name that restricts you to one AI model or one particular technology.
+Do not choose a name that restricts me to one AI model or one particular technology.
 
 ### **C. GST and international clients**
 
 The Australian GST registration threshold is generally $75,000 in GST turnover. Export services can receive GST-free treatment where the statutory requirements are satisfied, but export sales connected with Australia can still count towards GST turnover.&#x20;
 
-[image](https://www.google.com/s2/favicons?domain=https://business.gov.au\&sz=32)
-
-business.gov.au+1
-
-
-
-Since you have previously registered for GST, ask your accountant to confirm how your new consulting activities and international revenue should be treated.
+Since me have previously registered for GST, ask my accountant to confirm how my new consulting activities and international revenue should be treated.
 
 Do not assume every invoice to an overseas client is automatically GST-free. The recipient, nature of the service and where the service is consumed can matter.
 
@@ -608,7 +142,7 @@ This is particularly relevant to individual consultants.
 
 The ATO's Personal Services Income rules can apply when income is primarily generated through an individual's personal skills or efforts.
 
-You should understand:
+I should understand:
 
 - The results test.
 - The unrelated clients test.
@@ -616,7 +150,7 @@ You should understand:
 - The employment and business premises tests.
 - How the rules apply when contracts are obtained through agencies.
 
-For example, receiving 80% or more of your relevant personal services income from one client can restrict your ability to self-assess as a personal services business using some of the tests. Passing the results test is a separate route. Establishing a company does not automatically avoid PSI rules.&#x20;
+For example, receiving 80% or more of my relevant personal services income from one client can restrict my ability to self-assess as a personal services business using some of the tests. Passing the results test is a separate route. Establishing a company does not automatically avoid PSI rules.&#x20;
 
 [image](https://www.google.com/s2/favicons?domain=https://www.ato.gov.au\&sz=32)
 
@@ -636,15 +170,15 @@ I would investigate the following:
 | Public liability       | Injury or property damage during on-site work                             |
 | Cyber insurance        | Cyber incidents, data breaches and associated costs                       |
 | Business equipment     | Protection for business equipment                                         |
-| Workers compensation   | Relevant when you employ people, subject to applicable state requirements |
+| Workers compensation   | Relevant when me employ people, subject to applicable state requirements |
 
 Professional indemnity and cyber insurance are especially important for an AI consultancy that may access clients' source code, systems, confidential documentation and business information.
 
-Confirm that the policy explicitly covers your intended activities, including AI consulting, software development, automation, training and international engagements. Also check territorial limits and exclusions.
+Confirm that the policy explicitly covers my intended activities, including AI consulting, software development, automation, training and international engagements. Also check territorial limits and exclusions.
 
 ## **11. Legal documents and contractual protection**
 
-You need to approach consulting as a professional service business, not an informal arrangement between someone who knows technology and someone who needs help.
+I need to approach consulting as a professional service business, not an informal arrangement between someone who knows technology and someone who needs help.
 
 I would prepare a standard documentation suite.
 
@@ -660,13 +194,13 @@ I would prepare a standard documentation suite.
 | Acceptance document             | Records completion and client acceptance                     |
 | Support agreement               | Defines post-delivery support and maintenance                |
 
-### **Critical clauses in your consulting contracts**
+### **Critical clauses in my consulting contracts**
 
 I would pay particular attention to these.
 
 **1. Scope and deliverables**
 
-Clearly state what you are delivering and what is excluded.
+Clearly state what me are delivering and what is excluded.
 
 **2. Payment terms**
 
@@ -678,17 +212,17 @@ Additional requirements should require an agreed change request and additional f
 
 **4. Intellectual property**
 
-This is extremely important for your business model.
+This is extremely important for my business model.
 
-You will be developing reusable agents, prompts, commands, hooks, frameworks, templates, scripts, standards and workflows.
+I will be developing reusable agents, prompts, commands, hooks, frameworks, templates, scripts, standards and workflows.
 
 I recommend distinguishing between:
 
-- **Background IP:** Existing frameworks, reusable tools, methodologies, libraries, templates and general know-how that you bring to the engagement.
+- **Background IP:** Existing frameworks, reusable tools, methodologies, libraries, templates and general know-how that me bring to the engagement.
 - **Foreground IP:** New project-specific deliverables created for the client.
 - **Third-party IP:** Open-source software, commercial AI tools, model outputs and other licensed assets.
 
-A contract might allow the client to own specified project deliverables while you retain ownership of your existing frameworks and reusable generic components, licensing any embedded background IP to the client as agreed.
+A contract might allow the client to own specified project deliverables while me retain ownership of my existing frameworks and reusable generic components, licensing any embedded background IP to the client as agreed.
 
 Do not casually sign a contract assigning all intellectual property, including pre-existing frameworks and general-purpose tools, to the client.
 
@@ -702,7 +236,7 @@ business.gov.au
 
 **5. Confidentiality and data protection**
 
-Define how you will access, store, process, retain and delete customer data.
+Define how me will access, store, process, retain and delete customer data.
 
 **6. AI-related limitations**
 
@@ -720,17 +254,17 @@ Specify termination rights, notice periods, payment for completed work and handl
 
 For international clients, agree on governing law, jurisdiction and dispute resolution before signing.
 
-One of your most important commercial protections will be retaining ownership of the generic Software Factory infrastructure you develop across engagements, rather than accidentally transferring your entire consulting methodology to every client.
+One of my most important commercial protections will be retaining ownership of the generic Software Factory infrastructure me develop across engagements, rather than accidentally transferring my entire consulting methodology to every client.
 
-## **12. Critical considerations specific to your situation**
+## **12. Critical considerations specific to my situation**
 
 There are several risks I would address before launching.
 
-### **A. Your current employment and intellectual property**
+### **A. My current employment and intellectual property**
 
 This is probably the most important preliminary issue.
 
-Because you have been developing AI software engineering frameworks in an enterprise employment environment, check your employment agreement and relevant company policies.
+Because me have been developing AI software engineering frameworks in an enterprise employment environment, check my employment agreement and relevant company policies.
 
 Pay particular attention to:
 
@@ -742,17 +276,17 @@ Pay particular attention to:
 - Restrictions on using employer resources.
 - Restrictions on approaching existing clients or colleagues.
 
-You must not take internal company code, proprietary agents, prompts, scripts, documentation, architecture, business processes, confidential information or other employer-owned assets into your consulting business without permission.
+I must not take internal company code, proprietary agents, prompts, scripts, documentation, architecture, business processes, confidential information or other employer-owned assets into my consulting business without permission.
 
-Build independent demonstrations using clean-room implementations and publicly available or personally created material. Do not imply that your employer endorses your consultancy.
+Build independent demonstrations using clean-room implementations and publicly available or personally created material. Do not imply that my employer endorses my consultancy.
 
-Your own independently developed expertise and general engineering knowledge are valuable enough. You do not need to rely on proprietary employer material to demonstrate them.
+My own independently developed expertise and general engineering knowledge are valuable enough. I do not need to rely on proprietary employer material to demonstrate them.
 
 ### **B. AI security and privacy**
 
-Your consultancy will potentially handle some extremely sensitive information.
+My consultancy will potentially handle some extremely sensitive information.
 
-A customer might give you access to:
+A customer might give me access to:
 
 - Source code repositories.
 - API credentials.
@@ -762,7 +296,7 @@ A customer might give you access to:
 - Commercial and financial documents.
 - Internal company communications.
 
-You should have an AI data-handling policy from the beginning.
+I should have an AI data-handling policy from the beginning.
 
 In particular:
 
@@ -796,7 +330,7 @@ Cyber Security Australia+1
 
 AI-generated code introduces additional challenges.
 
-Your engineering methodology should address:
+My engineering methodology should address:
 
 - Hallucinated APIs and incorrect assumptions.
 - Security vulnerabilities.
@@ -811,13 +345,13 @@ Your engineering methodology should address:
 - Model changes and provider dependency.
 - Inconsistent output across different models.
 
-Your strongest selling point should be that you combine AI productivity with traditional engineering discipline.
+My strongest selling point should be that me combine AI productivity with traditional engineering discipline.
 
-You are not offering uncontrolled autonomous code generation. You are offering engineering systems that use AI while maintaining quality, security and accountability.
+I are not offering uncontrolled autonomous code generation. I are offering engineering systems that use AI while maintaining quality, security and accountability.
 
 ### **D. Client and contractor relationship risks**
 
-Do not rely solely on a contract labelling you an independent contractor. The actual working relationship matters. The Fair Work Ombudsman explains that sham contracting can arise when an employment relationship is incorrectly represented as independent contracting.&#x20;
+Do not rely solely on a contract labelling me an independent contractor. The actual working relationship matters. The Fair Work Ombudsman explains that sham contracting can arise when an employment relationship is incorrectly represented as independent contracting.&#x20;
 
 [image](https://www.google.com/s2/favicons?domain=https://www.fairwork.gov.au\&sz=32)
 
@@ -825,7 +359,7 @@ Fair Work Ombudsman
 
 
 
-Pay particular attention when an organisation wants you to work exclusively for it, indefinitely, under its direct control and on its normal employee arrangements.
+Pay particular attention when an organisation wants me to work exclusively for it, indefinitely, under its direct control and on its normal employee arrangements.
 
 For international engagements, also assess possible local tax withholding, VAT or sales taxes, data transfer requirements and other country-specific obligations.
 
@@ -833,15 +367,15 @@ For international engagements, also assess possible local tax withholding, VAT o
 
 A major risk for an independent consultant is having one customer account for practically all revenue.
 
-Build your client portfolio gradually, retain the ability to market your services to the public and maintain multiple client relationships.
+Build my client portfolio gradually, retain the ability to market my services to the public and maintain multiple client relationships.
 
 This is commercially healthy and also relevant when considering the Australian PSI rules.
 
-## **13. Marketing yourself and acquiring customers**
+## **13. Marketing myself and acquiring customers**
 
-This is probably the area where you will need to put the most effort initially.
+This is probably the area where me will need to put the most effort initially.
 
-You already know how to develop software. Your challenge is building market awareness, credibility, relationships and a consistent sales pipeline.
+I already know how to develop software. My challenge is building market awareness, credibility, relationships and a consistent sales pipeline.
 
 I would divide marketing into six channels.
 
@@ -851,58 +385,58 @@ I would divide marketing into six channels.
 
 [twenty-one-twelve.com](https://www.twenty-one-twelve.com/post/ultimate-guide-to-linkedin-profile-optimisation-2025?utm_source=chatgpt.com)
 
-This should be your primary marketing channel initially.
+This should be my primary marketing channel initially.
 
-Your personal LinkedIn profile should communicate that you are an experienced engineering professional who specialises in AI-powered transformation.
+My personal LinkedIn profile should communicate that me are an experienced engineering professional who specialises in AI-powered transformation.
 
-I would change your headline to something along these lines:
+I would change my headline to something along these lines:
 
 > AI Transformation & Engineering Productivity Consultant | Agentic AI & Software Factories | Full-Stack Engineering | Test Automation | 30 Years Technology Experience
 
-Your profile should contain:
+My profile should contain:
 
 - A strong professional headline.
-- A cover banner explaining your value proposition.
+- A cover banner explaining my value proposition.
 - A professional summary.
-- Your experience and achievements.
-- Your AI Software Factory expertise.
+- My experience and achievements.
+- My AI Software Factory expertise.
 - Case studies and demonstrations.
 - Clearly described consulting services.
 - A contact or consultation link.
 
-Do not make your profile read like a technical CV. Make it read like a professional consultant's profile.
+Do not make my profile read like a technical CV. Make it read like a professional consultant's profile.
 
 ### **B. Build a professional website**
 
-Your website should become your central sales and credibility platform.
+My website should become my central sales and credibility platform.
 
 Recommended structure:
 
 | Page              | Purpose                                 |
 | ----------------- | --------------------------------------- |
-| Home              | Communicate your value proposition      |
-| About             | Explain your experience and expertise   |
-| Services          | Describe your consulting offerings      |
-| Software Factory  | Showcase your specialised capability    |
+| Home              | Communicate my value proposition      |
+| About             | Explain my experience and expertise   |
+| Services          | Describe my consulting offerings      |
+| Software Factory  | Showcase my specialised capability    |
 | AI Transformation | Explain business automation services    |
 | Training          | List workshops and training programmes  |
 | Case Studies      | Demonstrate actual outcomes             |
 | Insights          | Publish articles and technical guidance |
-| Contact           | Make it easy to engage you              |
+| Contact           | Make it easy to engage me              |
 
-The website should be designed around customer problems, not around a list of AI products you know.
+The website should be designed around customer problems, not around a list of AI products me know.
 
 A prospective customer should be able to answer these questions within 30 seconds:
 
-1. What problems can you solve?
-2. Why should they trust you?
-3. What can you deliver?
+1. What problems can me solve?
+2. Why should they trust me?
+3. What can me deliver?
 4. What business improvements can they expect?
-5. How can they engage you?
+5. How can they engage me?
 
 ### **C. Create a portfolio of demonstrations**
 
-You may initially struggle to demonstrate independent consulting achievements because most of your AI framework work has been performed in an employment environment.
+I may initially struggle to demonstrate independent consulting achievements because most of my AI framework work has been performed in an employment environment.
 
 The solution is to create a separate public portfolio.
 
@@ -937,16 +471,16 @@ For each demonstration, produce:
 - A short video.
 - A simple architecture diagram.
 - A description of the problem.
-- A description of your solution.
+- A description of my solution.
 - The workflow.
 - A demonstration of the result.
-- Quantitative performance measurements where you have tested them.
+- Quantitative performance measurements where me have tested them.
 
-This is particularly important because your services are remote. A prospective client should be able to see your work without meeting you in person.
+This is particularly important because my services are remote. A prospective client should be able to see my work without meeting me in person.
 
 ### **D. Content marketing**
 
-You should become someone who regularly publishes practical insights about AI engineering and productivity.
+I should become someone who regularly publishes practical insights about AI engineering and productivity.
 
 I suggest four content categories.
 
@@ -990,13 +524,13 @@ Examples:
 
 A reasonable starting schedule would be two or three quality LinkedIn posts per week, one more substantial article every fortnight, and one practical demonstration video each month.
 
-You do not need to become an influencer. You need to become recognisable and credible among the decision-makers you want to reach.
+I do not need to become an influencer. I need to become recognisable and credible among the decision-makers me want to reach.
 
 ### **E. Direct client acquisition**
 
 This is where I would spend considerable effort.
 
-Start with a list of organisations that are likely to benefit from your services.
+Start with a list of organisations that are likely to benefit from my services.
 
 Identify:
 
@@ -1011,17 +545,17 @@ Identify:
 
 Use LinkedIn and business websites to identify potential contacts.
 
-Your approach should be personalised rather than mass advertising.
+My approach should be personalised rather than mass advertising.
 
 For example:
 
-> I work with software organisations to improve engineering productivity through agentic AI development frameworks, AI-assisted testing and automated delivery workflows. I have extensive full-stack and test automation experience and have built AI-powered Software Factories. I would be interested in understanding how your organisation is currently approaching AI-assisted engineering and whether there may be opportunities to improve delivery efficiency.
+> I work with software organisations to improve engineering productivity through agentic AI development frameworks, AI-assisted testing and automated delivery workflows. I have extensive full-stack and test automation experience and have built AI-powered Software Factories. I would be interested in understanding how my organisation is currently approaching AI-assisted engineering and whether there may be opportunities to improve delivery efficiency.
 
 The objective of the first contact is not to sell a large project. It is to establish a conversation.
 
 ### **F. Partnerships and consulting networks**
 
-This could become one of your most effective channels.
+This could become one of my most effective channels.
 
 Instead of approaching only end customers, approach companies that already have customers.
 
@@ -1036,15 +570,15 @@ Potential partners include:
 - Corporate training providers.
 - AI implementation firms that lack experienced software engineering capability.
 
-You could provide specialist services under their brand, operate as an external AI engineering specialist, or work as a referral partner.
+I could provide specialist services under their brand, operate as an external AI engineering specialist, or work as a referral partner.
 
-For example, a digital consultancy might bring you into a client engagement to implement an AI Software Factory and train its development team.
+For example, a digital consultancy might bring me into a client engagement to implement an AI Software Factory and train its development team.
 
 One relationship could generate several engagements.
 
 ### **Additional marketing channels**
 
-Once your foundations are established, consider:
+Once my foundations are established, consider:
 
 - Professional webinars.
 - Guest appearances on technology podcasts.
@@ -1055,13 +589,13 @@ Once your foundations are established, consider:
 - Industry association events.
 - Consulting directories and professional marketplaces such as Upwork, Toptal and Clutch.
 
-I would treat freelance marketplaces as a supplementary source of leads rather than your primary positioning. You want to sell senior expertise, not compete for commodity development tasks.
+I would treat freelance marketplaces as a supplementary source of leads rather than my primary positioning. I want to sell senior expertise, not compete for commodity development tasks.
 
-## **14. How to present and pitch yourself**
+## **14. How to present and pitch myself**
 
-You need three different versions of your pitch.
+I need three different versions of my pitch.
 
-### **A. Your 30-second introduction**
+### **A. My 30-second introduction**
 
 I help organisations improve productivity, reduce operating costs and accelerate delivery through practical AI implementation and automation.
 
@@ -1069,7 +603,7 @@ With 30 years of experience in full-stack software engineering and test automati
 
 My services include AI-powered software engineering, business process automation, AI workforce training and strategic AI transformation.
 
-### **B. Your business introduction**
+### **B. My business introduction**
 
 # AI Transformation & Engineering Productivity
 
@@ -1090,9 +624,9 @@ Our services cover:
 
 We focus on delivering practical solutions that improve productivity, accelerate delivery, reduce unnecessary costs and establish sustainable AI capabilities within organisations.
 
-### **C. Your first discovery meeting**
+### **C. My first discovery meeting**
 
-Do not begin by telling a prospective client everything you know about Claude, Cursor, agents or models.
+Do not begin by telling a prospective client everything me know about Claude, Cursor, agents or models.
 
 Ask about their business first.
 
@@ -1107,13 +641,13 @@ Questions worth asking:
 7. What business objectives are they struggling to achieve?
 8. What would a successful AI implementation look like to them?
 
-Then explain how you could help.
+Then explain how me could help.
 
-Your objective should be to sell an outcome, not a technology demonstration.
+My objective should be to sell an outcome, not a technology demonstration.
 
-## **15. Managing and operating your consulting business**
+## **15. Managing and operating my consulting business**
 
-You will need to manage two separate responsibilities:
+I will need to manage two separate responsibilities:
 
 1. Delivering excellent consulting work.
 2. Running a business that generates consistent revenue.
@@ -1138,7 +672,7 @@ I would establish a simple business operating system.
 | Delivery               | Standardised engagement workflows                      |
 | Customer satisfaction  | Feedback and post-engagement reviews                   |
 
-You could also use AI agents to run parts of your consulting operations.
+I could also use AI agents to run parts of my consulting operations.
 
 For example:
 
@@ -1147,12 +681,12 @@ For example:
 - A proposal agent prepares customised proposals.
 - A meeting preparation agent researches prospects.
 - A project administration agent generates reports.
-- A marketing agent repurposes your technical articles into social content.
-- A financial analysis agent reviews your business metrics.
+- A marketing agent repurposes my technical articles into social content.
+- A financial analysis agent reviews my business metrics.
 
-Essentially, you could build a small **AI-powered consulting business operating system** for yourself.
+Essentially, me could build a small **AI-powered consulting business operating system** for myself.
 
-This would also become a demonstration of your own capabilities.
+This would also become a demonstration of my own capabilities.
 
 ## **16. A practical 90-day launch strategy**
 
@@ -1162,30 +696,30 @@ Days 1–30
 
 **Foundation and positioning**
 
-Your goal is to establish a credible consulting proposition.
+My goal is to establish a credible consulting proposition.
 
-- Finalise your professional positioning.
-- Identify your first two target customer segments.
+- Finalise my professional positioning.
+- Identify my first two target customer segments.
 - Select three initial service packages.
 - Review employment, IP and conflict-of-interest restrictions.
 - Discuss business structure, PSI, GST and insurance with professionals.
 - Decide on a business name and check registration/trademark availability.
-- Create your LinkedIn consulting profile.
-- Define your website structure.
-- Prepare your initial consulting proposal and contract requirements.
+- Create my LinkedIn consulting profile.
+- Define my website structure.
+- Prepare my initial consulting proposal and contract requirements.
 
 Days 31–60
 
 **Build credibility and validate the market**
 
-Your goal is to demonstrate that customers recognise the value of your services.
+My goal is to demonstrate that customers recognise the value of my services.
 
-- Launch your website.
+- Launch my website.
 - Build two or three clean-room demonstrations.
-- Prepare your service catalogue and capability statement.
+- Prepare my service catalogue and capability statement.
 - Publish practical technical content.
 - Identify 50–100 potential organisations.
-- Contact your professional network.
+- Contact my professional network.
 - Arrange introductory discussions.
 - Explore consultancy partnerships.
 - Seek one or two suitable paid pilot engagements.
@@ -1194,13 +728,13 @@ Days 61–90
 
 **Convert opportunities into paying clients**
 
-Your goal is to secure early engagements and start building a track record.
+My goal is to secure early engagements and start building a track record.
 
-- Deliver your first paid assessment or pilot.
+- Deliver my first paid assessment or pilot.
 - Measure the business outcomes.
 - Collect client feedback and testimonials with permission.
 - Turn the engagement into a case study.
-- Refine your service packages.
+- Refine my service packages.
 - Develop recurring advisory proposals.
 - Establish a consistent prospecting routine.
 - Expand referral and partnership relationships.
@@ -1208,28 +742,28 @@ Your goal is to secure early engagements and start building a track record.
 
 ### **What I would measure every week**
 
-| Metric                              | What it tells you                                 |
+| Metric                              | What it tells me                                 |
 | ----------------------------------- | ------------------------------------------------- |
-| New target organisations identified | Whether your prospect pipeline is growing         |
-| Decision-makers contacted           | Whether you are actively marketing                |
-| Discovery meetings                  | Whether your positioning attracts interest        |
+| New target organisations identified | Whether my prospect pipeline is growing         |
+| Decision-makers contacted           | Whether me are actively marketing                |
+| Discovery meetings                  | Whether my positioning attracts interest        |
 | Qualified opportunities             | Whether customers have actual needs and budgets   |
 | Proposals submitted                 | Whether interest is converting into buying intent |
-| Engagements won                     | Whether you are generating revenue                |
-| Average engagement value            | Whether you are attracting valuable work          |
-| Repeat and referral business        | Whether your delivery creates trust               |
+| Engagements won                     | Whether me are generating revenue                |
+| Average engagement value            | Whether me are attracting valuable work          |
+| Repeat and referral business        | Whether my delivery creates trust               |
 
-A key point: your first three months should be focused on finding a repeatable route to customers, not achieving a perfect website or building 20 different AI frameworks.
+A key point: my first three months should be focused on finding a repeatable route to customers, not achieving a perfect website or building 20 different AI frameworks.
 
-# **17. Your AI Agent prompt library**
+# **17. My AI Agent prompt library**
 
-This is one of the most useful things I can give you.
+This is one of the most useful things I can give me.
 
 Rather than trying to work through every business decision in one conversation, I recommend building a collection of specialised AI-agent tasks.
 
 Each prompt should instruct an agent to act as an expert in a particular discipline, research the relevant market, challenge assumptions, produce practical deliverables and create an actionable implementation plan.
 
-I would organise your prompt library into these areas.
+I would organise my prompt library into these areas.
 
 **Reusable consultant context**
 
@@ -1286,7 +820,7 @@ Use current research and authoritative sources. Do not invent market statistics.
 
 ## **Prompt 2 — Ideal customer profiles and niche identification**
 
-**Objective:** Find the customers most likely to hire you and pay premium consulting fees.
+**Objective:** Find the customers most likely to hire me and pay premium consulting fees.
 
 ```
 
@@ -1340,7 +874,7 @@ Recommend the three best initial customer segments and explain why.
 
 ## **Prompt 3 — Comprehensive service catalogue and productisation**
 
-**Objective:** Turn your technical and AI expertise into commercially attractive services.
+**Objective:** Turn my technical and AI expertise into commercially attractive services.
 
 ```
 
@@ -1396,7 +930,7 @@ Do not create an unrealistic catalogue that a single consultant cannot deliver. 
 
 ## **Prompt 4 — AI Software Factory as a signature product**
 
-**Objective:** Turn your strongest technical differentiator into a repeatable consulting product.
+**Objective:** Turn my strongest technical differentiator into a repeatable consulting product.
 
 ```
 
@@ -1812,7 +1346,7 @@ This is a risk assessment and drafting exercise, not a substitute for formal leg
 
 ## **Prompt 12 — Build an AI-powered consulting business operating system**
 
-**Objective:** Use your own AI expertise to automate your consulting business.
+**Objective:** Use my own AI expertise to automate my consulting business.
 
 ```
 
@@ -1923,11 +1457,11 @@ Challenge unrealistic goals rather than simply accepting them.
 
 # **18. My final strategic recommendations**
 
-Having considered your background, business objectives and the opportunity to serve international customers, here is how I would prioritise the business.
+Having considered my background, business objectives and the opportunity to serve international customers, here is how I would prioritise the business.
 
 ## **A. Do not launch with 15 different services**
 
-You have the technical capability to offer many services, but the market needs a clear reason to engage you.
+I have the technical capability to offer many services, but the market needs a clear reason to engage me.
 
 I would launch with these three:
 
@@ -1935,7 +1469,7 @@ Primary service
 
 **AI Software Factory & Engineering Productivity**
 
-Your strongest differentiator. Build AI-powered engineering systems that help organisations develop, test and deliver software more efficiently.
+My strongest differentiator. Build AI-powered engineering systems that help organisations develop, test and deliver software more efficiently.
 
 Secondary service
 
@@ -1947,25 +1481,25 @@ Help businesses identify and automate repetitive workflows, improve operations a
 
 Train developers, technical teams and non-technical employees to use AI effectively in their actual jobs.
 
-These three services give you a broad addressable market without diluting your core positioning.
+These three services give me a broad addressable market without diluting my core positioning.
 
-## **B. Position yourself as a senior expert, not a freelancer**
+## **B. Position myself as a senior expert, not a freelancer**
 
-There is a significant difference in how you should present yourself.
+There is a significant difference in how me should present myself.
 
 A freelancer sells their time and ability to complete assigned tasks.
 
 A specialist consultant diagnoses business problems, recommends solutions, implements change and delivers measurable outcomes.
 
-You should be selling the latter.
+I should be selling the latter.
 
-Your 30 years of engineering experience are particularly important here. A business might easily find someone who knows how to use Claude Code, but it is much harder to find someone who understands enterprise software architecture, development practices, test automation, technical debt, engineering management and the practical application of agentic AI.
+My 30 years of engineering experience are particularly important here. A business might easily find someone who knows how to use Claude Code, but it is much harder to find someone who understands enterprise software architecture, development practices, test automation, technical debt, engineering management and the practical application of agentic AI.
 
-That combination is your differentiator.
+That combination is my differentiator.
 
 ## **C. Develop a signature methodology**
 
-Do not just sell individual services. Develop your own consulting methodology.
+Do not just sell individual services. Develop my own consulting methodology.
 
 For example:
 
@@ -1980,9 +1514,9 @@ For example:
 7. Measure — Evaluate actual business improvements.
 8. Optimise — Continuously improve performance, quality and costs.
 
-You can use this methodology across software engineering, HR, finance, administration, sales, customer service and other business functions.
+I can use this methodology across software engineering, HR, finance, administration, sales, customer service and other business functions.
 
-Over time, it becomes part of your intellectual property and the foundation of a repeatable consulting business.
+Over time, it becomes part of my intellectual property and the foundation of a repeatable consulting business.
 
 ## **D. Build recurring revenue rather than relying on projects**
 
@@ -1997,15 +1531,15 @@ I would work towards a portfolio containing:
 - Ongoing engineering optimisation.
 - Framework licensing and reusable products.
 
-The long-term objective should be to have several ongoing clients rather than continuously selling your time to a single customer.
+The long-term objective should be to have several ongoing clients rather than continuously selling my time to a single customer.
 
 ## **E. Start with Australia but build an international brand from day one**
 
-You do not need to wait until you have a successful Australian business before marketing internationally.
+I do not need to wait until me have a successful Australian business before marketing internationally.
 
 Create an English-language website, use globally understandable service descriptions, price and invoice appropriately for international clients, and conduct remote demonstrations.
 
-However, establish your initial customer references and operating processes in Australia while expanding internationally in parallel.
+However, establish my initial customer references and operating processes in Australia while expanding internationally in parallel.
 
 # **19. What I would personally prioritise first**
 
@@ -2019,13 +1553,13 @@ I would begin with these six activities, in this order:
 
 **Resolve employment and IP restrictions**
 
-Ensure your independent consulting activities and any public demonstrations are permitted.
+Ensure my independent consulting activities and any public demonstrations are permitted.
 
-**Validate your target market**
+**Validate my target market**
 
-Identify the best initial customers and establish which problems they will pay you to solve.
+Identify the best initial customers and establish which problems they will pay me to solve.
 
-**Define your three flagship offers**
+**Define my three flagship offers**
 
 AI Software Factory, AI Transformation and AI Workforce Enablement.
 
@@ -2033,21 +1567,21 @@ AI Software Factory, AI Transformation and AI Workforce Enablement.
 
 Build clean-room examples demonstrating agentic software development and measurable engineering productivity.
 
-**Establish your professional presence**
+**Establish my professional presence**
 
-Create your LinkedIn profile, consulting brand, website and capability statement.
+Create my LinkedIn profile, consulting brand, website and capability statement.
 
 **Start client acquisition**
 
-Approach your professional network, IT consultancies, software companies and potential international clients.
+Approach my professional network, IT consultancies, software companies and potential international clients.
 
 ## **20. The bigger opportunity**
 
-There is one further opportunity I would encourage you to consider.
+There is one further opportunity I would encourage me to consider.
 
-You could eventually build a business that is more than an individual consulting practice.
+I could eventually build a business that is more than an individual consulting practice.
 
-Imagine developing your own collection of reusable, independently owned assets:
+Imagine developing my own collection of reusable, independently owned assets:
 
 - An AI Software Factory framework.
 - A library of agentic engineering workflows.
@@ -2059,16 +1593,16 @@ Imagine developing your own collection of reusable, independently owned assets:
 - AI productivity assessment tools.
 - Corporate AI adoption methodologies.
 
-Initially, these assets support your consulting engagements.
+Initially, these assets support my consulting engagements.
 
 Later, some could become separately licensed products, subscription services, corporate training packages or managed offerings.
 
-That gives you the possibility of moving from selling your personal expertise towards building a scalable specialist AI consultancy with intellectual property and recurring revenue.
+That gives me the possibility of moving from selling my personal expertise towards building a scalable specialist AI consultancy with intellectual property and recurring revenue.
 
-**My overall assessment:** You have a credible foundation for this business. Your biggest challenge is not acquiring more AI technical knowledge. It is converting what you already know into clearly defined commercial offerings, demonstrating measurable results, developing trust and building a consistent customer acquisition process.
+**My overall assessment:** I have a credible foundation for this business. My biggest challenge is not acquiring more AI technical knowledge. It is converting what me already know into clearly defined commercial offerings, demonstrating measurable results, developing trust and building a consistent customer acquisition process.
 
-I would make AI-powered software engineering your flagship specialty, use business automation and training to expand your customer base, and gradually develop your own proprietary consulting methodology and reusable products.
+I would make AI-powered software engineering my flagship specialty, use business automation and training to expand my customer base, and gradually develop my own proprietary consulting methodology and reusable products.
 
-One final practical point: before accepting your first client, have an Australian commercial lawyer review your consulting agreement and IP provisions, and have an accountant review your existing sole-trader structure, GST and PSI position. Those foundations are worth getting right.
+One final practical point: before accepting my first client, have an Australian commercial lawyer review my consulting agreement and IP provisions, and have an accountant review my existing sole-trader structure, GST and PSI position. Those foundations are worth getting right.
 
-**The next logical project is to turn this strategy into a detailed, actionable business launch plan, starting with market validation and the definition of your initial three consulting packages.**
+**The next logical project is to turn this strategy into a detailed, actionable business launch plan, starting with market validation and the definition of my initial three consulting packages.**
