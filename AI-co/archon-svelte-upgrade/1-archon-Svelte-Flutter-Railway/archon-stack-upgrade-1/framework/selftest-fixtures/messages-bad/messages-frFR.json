@@ -1,0 +1,1 @@
+{ "a": { "hello": "Bonjour {nom}", "count": "{count, plural, one {# article} other {# articles}}" }, "c": "Extra" }

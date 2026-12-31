@@ -1,0 +1,110 @@
+// ILLUSTRATIVE Prisma 7 schema showing framework conventions. Verify against current Prisma docs.
+// Datasource URL, shadow DB and migration settings live in prisma.config.ts (NOT here).
+
+generator client {
+  provider = "prisma-client" // Rust-free, ESM. Never "prisma-client-js".
+  output   = "../src/generated/prisma" // required in Prisma 7
+}
+
+// generator contracts { ... }  <- added by ADR-001 (prisma-zod-generator | zod-prisma-types | custom DMMF generator)
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum MemberRole {
+  OWNER
+  ADMIN
+  MEMBER
+
+  @@map("member_role")
+}
+
+/// A person. `id` equals Supabase auth.users.id (created by a trigger in migration SQL).
+model Profile {
+  id          String   @id @db.Uuid
+  /// @contract min=2 max=80 trim
+  displayName String   @map("display_name") @db.VarChar(80)
+  /// @contract max=500 optional
+  bio         String?  @db.VarChar(500)
+  /// @pii
+  email       String   @unique @db.VarChar(254)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  memberships Membership[]
+
+  @@map("profiles")
+}
+
+model Organization {
+  id        String   @id @default(uuid()) @db.Uuid
+  /// @contract min=2 max=100 trim
+  name      String   @db.VarChar(100)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  memberships Membership[]
+  documents   Document[]
+
+  @@map("organizations")
+}
+
+model Membership {
+  id             String     @id @default(uuid()) @db.Uuid
+  profileId      String     @map("profile_id") @db.Uuid
+  organizationId String     @map("organization_id") @db.Uuid
+  role           MemberRole @default(MEMBER)
+  createdAt      DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  profile      Profile      @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, organizationId])
+  @@index([organizationId])
+  @@map("memberships")
+}
+
+/// Tenant-owned table: organizationId is NON-NULL and indexed; RLS enabled in the creating migration.
+model Document {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  /// @contract min=1 max=200 trim
+  title          String   @db.VarChar(200)
+  contentHash    String   @map("content_hash") @db.VarChar(64)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  chunks       DocumentChunk[]
+
+  @@index([organizationId])
+  @@map("documents")
+}
+
+model DocumentChunk {
+  id             String   @id @default(uuid()) @db.Uuid
+  documentId     String   @map("document_id") @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid // denormalised for tenant-filtered vector search
+  ordinal        Int
+  content        String
+  embeddingModel String   @map("embedding_model") @db.VarChar(100)
+  // pgvector column; HNSW index + `create extension vector` are in migration SQL
+  embedding      Unsupported("vector(1536)")?
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, ordinal])
+  @@index([organizationId])
+  @@map("document_chunks")
+}
+
+/// Stripe webhook idempotency ledger (insert event id in the same transaction as the effect).
+model ProcessedStripeEvent {
+  id          String   @id @db.VarChar(255) // Stripe event id
+  type        String   @db.VarChar(100)
+  processedAt DateTime @default(now()) @map("processed_at") @db.Timestamptz(6)
+
+  @@map("processed_stripe_events")
+}

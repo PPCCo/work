@@ -18,5 +18,30 @@
     "*/AI-co/AI-Consultant/Services/0-About-Veyntro.md": "0",
     "*/AI-co/AI-Consultant/Services/2-Main-Tasks.md": "tasks",
     "*/AI-co/AI-Consultant/Services/0-summary.md": "summ"
-  }
+  },
+  "favorites.groups": [
+    "Default",
+    "Services",
+    "etsy",
+    "products"
+  ],
+  "favorites.currentGroup": "etsy",
+  "favorites.resources": [
+    {
+      "filePath": "AI-co/AI-Consultant/prompt.md",
+      "group": "Services"
+    },
+    {
+      "filePath": "AI-co/AI-Consultant/Services",
+      "group": "Services"
+    },
+    {
+      "filePath": "AI-co/AI-Consultant/Deep-dives/Claude AI Consulting DeepDive Prompts.md",
+      "group": "Services"
+    },
+    {
+      "filePath": "research/christmas/10 Christmas Ideas/gpt-resp-1.md",
+      "group": "etsy"
+    }
+  ]
 }
