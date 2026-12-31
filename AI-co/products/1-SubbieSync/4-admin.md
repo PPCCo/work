@@ -48,6 +48,22 @@ This is what I would recommend your team do before committing to the full 12-wee
 
 If you do not achieve five paying pilots within the initial month, do not automatically abandon the concept. Examine whether the issue is insufficient outreach, poor customer qualification, weak positioning, pricing or lack of a credible demonstration before extending development.
 
+## 35. Product governance and decision-making
+Your team should maintain a lightweight evidence-based decision process for each proposed feature.
+
+### 35.1 Feature approval criteria
+Before adding a feature to the MVP, answer:
+1. Which customer problem does it solve?
+2. Which customer segment experiences that problem?
+3. What evidence demonstrates the need?
+4. How frequently does it occur?
+5. What do customers currently do instead?
+6. Would someone pay for the improvement?
+7. Does it improve activation, retention or commercial value?
+8. What happens if we defer it?
+9. What are its operational and legal risks?
+10. Is there a simpler solution?
+
 ### 35.2 Suggested product artefacts
 Maintain the requirements in your repository rather than relying on large, informal discussions.
 
