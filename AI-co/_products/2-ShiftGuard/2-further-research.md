@@ -1,13 +1,10 @@
 # ShiftGuard — Product Discovery, MVP Requirements and Go-to-Market Strategy
 
-https://chatgpt.com/c/6b34762f-1ff0-83ec-9471-63636021f75d
-
 Target market: Australian NDIS disability support and care providers
 Business model: B2B SaaS
 
 Initial commercial milestone: Five paying pilot customers
 Research date: 30 December 2026
-
 
 ## Part 1 — Executive assessment
 

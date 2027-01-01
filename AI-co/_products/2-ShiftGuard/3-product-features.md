@@ -1,4 +1,27 @@
-## Part 3 — Product vision and customer segmentation
+# Product vision and customer segmentation
+
+## 1. Brand direction
+ShiftGuard is a serious operational product. I would use a calm, trustworthy visual identity rather than a highly futuristic AI aesthetic.
+
+ShiftGuard [Care operations assurance]
+
+- Deep teal (#123D40)
+- Jade (#16867E)
+- Sage (#E4F0EC)
+- Off-white (#F7F9F8)
+
+Proposed brand concept, subject to name and trademark clearance.
+
+## 2. Recommended tagline options
+1. Clarity before every pay run. (Recommended)
+2. Connect care delivery. Reconcile with confidence.
+3. Better evidence. Fewer surprises.
+4. The assurance layer for care operations.
+5. Know what needs attention before payroll.
+
+My preference is Clarity before every pay run. It is concise and communicates the initial use case without relying on broad claims about compliance.
+
+### 3. About the Product
 
 ### 3.1. Product vision
 To help care organisations deliver safe, well-documented services while reducing the administrative burden of turning delivered care into accurate payroll, payment claims and compliance evidence.

@@ -14,11 +14,12 @@ ShiftGuard [Care operations assurance]
 Proposed brand concept, subject to name and trademark clearance.
 
 #### Recommended tagline options
-1. Clarity before every pay run.
+1. Clarity before every pay run. (Recommended)
 2. Connect care delivery. Reconcile with confidence.
 3. Better evidence. Fewer surprises.
 4. The assurance layer for care operations.
 5. Know what needs attention before payroll.
+
 My preference is Clarity before every pay run. It is concise and communicates the initial use case without relying on broad claims about compliance.
 
 ## 2. Website information architecture

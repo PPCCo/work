@@ -1,10 +1,6 @@
 ## Part 4 — Product and problem discovery
 
-### 4.1. Do not begin with a full production build
-
-I recommend a **discovery-first, concierge-pilot approach**.
-
-You should not spend six months implementing a comprehensive NDIS platform before testing willingness to pay.
+### 4.1. Stages
 
 **Stage 0 — Problem discovery**:
 Weeks 1–3 · Interviews, workflow observations, data samples

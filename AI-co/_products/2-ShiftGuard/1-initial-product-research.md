@@ -1,7 +1,6 @@
-
 # About the Product (ShiftGuard)
 
-ShiftGuard Technical Specification (AU NDIS & Care Operations)
+> NOTE: This is the initial research, and is superseded by all the other documents in this folder.
 
 ### Purpose & Scope
 
